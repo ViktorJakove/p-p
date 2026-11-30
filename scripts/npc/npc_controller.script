@@ -17,6 +17,7 @@ local POINTER_X = 12
 local GROW_TIME = 0.2
 
 local CHOICE_DELAY = 0.6
+local EVIL_DELAY = 0.7
 
 local MAX_CHOICES = 3
 local CHOICES_TOP = BASE_Y + PAD + LINE_H * MAX_CHOICES
@@ -80,6 +81,8 @@ local function startChoices(self)
 	self.stall = 0
 	self.shownChoices = 0
 	self.typing = true
+	self.evilEnd = isEvil(self.entry.choices[#self.choiceNames])
+	self.totalChoices = self.evilEnd and #self.choiceNames -1 or #self.choiceNames
 end
 
 local function finishChoices(self)
@@ -175,22 +178,27 @@ function update(self, dt)
 	local n = math.floor(self.timer * (style.cps or 30))
 
 	if self.phase == "choices" then
-		local total = #self.choiceNames
 		local k = math.floor(self.timer / CHOICE_DELAY) + 1
+
+		--pokud je evil tak to sníží total a evil se ukáže až po dvojnásobku času (wait time na pointer a celý to posune nahoru přidáním další části ve finishChoices (nepočítalo to s tim)
 		
-		if k > total then finishChoices(self)
+		print("s")
+		
+		if k > self.totalChoices then 
+			if not self.evilEnd then finishChoices(self)
+			else 
+				self.stall = EVIL_DELAY
+				self.evilEnd = false
+			end
 		elseif k ~= self.shownChoices then
 			self.shownChoices = k
-
-			--pokud je evil tak to sníží total a evil se ukáže až po dvojnásobku času (wait time na pointer a celý to posune nahoru přidáním další části ve finishChoices (nepočítalo to s tim)
-			total = isEvil(self.entry.choices[total]) and total - 1 or total
 			
 			local lines = {}
-			for i = 1, total do
+			for i = 1, self.totalChoices do
 				lines[i] = (i <= k) and self.choiceNames[i] or " "
 			end
 			label.set_text("choices#label", table.concat(lines, "\n"))
-			npc_sfx.remotePlay(player_style.style.blips)
+			if lines[k] ~= " " then npc_sfx.remotePlay(player_style.style.blips)end
 		end
 		return
 	end

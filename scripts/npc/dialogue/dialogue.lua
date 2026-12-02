@@ -1,4 +1,33 @@
--- Put functions in this file to use them in several other scripts.
--- To get access to the functions, you need to put:
--- require "my_directory.my_file"
--- in any script using the functions.
+local M = {}
+local cfg = require("scripts.npc.dialogue.dia_config")
+
+function M.new(self)
+end
+function M.isEvil(s)
+end
+function M.showNode(s)
+end
+function M.hasChoices(s)
+end
+function M.choicesInfo(s)
+end
+function M.choicesText(s)
+end
+function M.move(s)
+end
+function M.advance(s)
+	--vrati node nebo close
+end
+
+function M.ending(s)
+end
+
+
+return M
+
+
+
+
+
+
+

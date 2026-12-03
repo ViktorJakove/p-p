@@ -8,23 +8,46 @@ function M.setPos(id,x,y)
 	go.set_position(p, id)
 end
 
-function M.updatePointer(self)
-	M.setPos("pointer", -cfg.BIG.x / 2 + cfg.PAD + cfg.POINTER_X, cfg.CHOICES_TOP - cfg.LINE_H * (self.selected - 0.5))
+function M.updatePointer(selected)
+	M.setPos("pointer", -cfg.BIG.x / 2 + cfg.PAD + cfg.POINTER_X, cfg.CHOICES_TOP - cfg.LINE_H * (selected - 0.5))
 end
-function M.showPointer()
+function M.showPointer(selected)
+	msg.post("pointer#sprite", "enable")
+	M.updatePointer(selected)
 end
 function M.hidePointer()
+	msg.post("pointer#sprite","disable")
 end
-function M.setChoice(s)
+function M.setChoices(s)
+	label.set_text("choices#label", s)
 end
 function M.setText(s)
+	label.set_text("text#label", s)
 end
 
-function M.clear(self)
+function M.clear()
+	M.setText("")
+	M.setChoices("")
+	M.hidePointer()
 end
 function M.open(self)
+	go.set_position(self.pos)
+	go.cancel_animations("bubble#bg", "size")
+	go.cancel_animations("bubble", "position.y")
+	go.set("bubble#bg", "size", cfg.SMALL)
+	M.setPos("bubble", nil, cfg.BASE_Y + cfg.SMALL.y /2)
+
+	msg.post("bubble#bg", "enable")
+
+	go.animate("bubble#bg", "size", go.PLAYBACK_ONCE_FORWARD, cfg.BIG, go.EASING_OUTQUAD, cfg.GROW_TIME)
+	go.animate("bubble", "position.y", go.PLAYBACK_ONCE_FORWARD, cfg.BASE_Y + cfg.BIG.y /2, go.EASING_OUTQUAD, cfg.GROW_TIME)
+
+	M.setPos("text", -cfg.BIG.x /2 + cfg.PAD, cfg.BASE_Y + cfg.BIG.y - cfg.PAD)
+	M.setPos("choices", -cfg.BIG.x /2 + cfg.PAD + cfg.POINTER_X * 2, cfg.CHOICES_TOP)
 end
-function M.close(self)
+function M.close()
+	msg.post("bubble#bg","disable")
+	M.clear()
 end
 
 return M

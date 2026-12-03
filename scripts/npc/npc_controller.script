@@ -8,6 +8,10 @@ local camera_state = require("scripts.camera.camera_state")
 
 local player_style = require("scripts.npc.player_style")
 
+local view = require("scripts.npc.dialogue.dia_view")
+local typer = require("scripts.npc.dialogue.dia_typer")
+local cfg = require("scripts.npc.dialogue.dia_config")
+
 local SMALL = vmath.vector3(120,40,0)
 local BIG = vmath.vector3(320,140,0)
 local BASE_Y = 60
@@ -26,24 +30,6 @@ local IGNORE = {
 	" ",".", ",", "!", "?", ":", ";","-","*","~",'"',"'", "(", ")",
 }
 
-local function setPos(id,x,y)
-	local p = go.get_position(id)
-	if type(x) == "number" then p.x = x end
-	p.y =y
-	go.set_position(p, id)
-end
-
-local function hideBubble()
-	msg.post("bubble#bg","disable")
-	msg.post("pointer#sprite","disable")
-	label.set_text("text#label", "")
-	label.set_text("choices#label", "")
-end
-
-local function updatePointer(self)
-	setPos("pointer", -BIG.x / 2 + PAD + POINTER_X, CHOICES_TOP - LINE_H * (self.selected - 0.5))
-end
-
 local function showNode(self,nodeId)
 
 	local entry = npc_data(self.id).nodes[nodeId]
@@ -61,10 +47,10 @@ local function showNode(self,nodeId)
 	self.choicesText = nil
 
 	self.stall, self.paused = 0, {}
-	
-	label.set_text("text#label", "")
-	label.set_text("choices#label", "")
-	msg.post("pointer#sprite","disable")
+
+	view.clear()
+	--view.setChoices("")
+	--view.hidePointer()
 
 	npc_sfx.playBlips(entry.text,npc_data(self.id).style,IGNORE,GROW_TIME)
 end
@@ -87,13 +73,12 @@ end
 
 local function finishChoices(self)
 	self.typing = false
-	label.set_text("choices#label", self.choicesText)
-	msg.post("pointer#sprite", "enable")
-	updatePointer(self)
+	view.setChoices(self.choicesText)
+	view.showPointer(self.selected)
 end
 
 local function finishTyping(self)
-	label.set_text("text#label", (self.entry.text:gsub("~%d?", "")))
+	view.setText(typer.strip(self.entry.text))
 	
 	if self.entry.choices then
 		if self.phase == "text" then startChoices(self)
@@ -105,20 +90,8 @@ local function open (self, player)
 	self.talking = true
 	self.player = player
 
-	go.set_position(self.pos)
-	go.cancel_animations("bubble#bg", "size")
-	go.cancel_animations("bubble", "position.y")
-	go.set("bubble#bg", "size", SMALL)
-	setPos("bubble", nil, BASE_Y + SMALL.y /2)
+	view.open(self)
 	
-	msg.post("bubble#bg", "enable")
-
-	go.animate("bubble#bg", "size", go.PLAYBACK_ONCE_FORWARD, BIG, go.EASING_OUTQUAD, GROW_TIME)
-	go.animate("bubble", "position.y", go.PLAYBACK_ONCE_FORWARD, BASE_Y + BIG.y /2, go.EASING_OUTQUAD, GROW_TIME)
-
-	setPos("text", -BIG.x /2 + PAD, BASE_Y + BIG.y - PAD)
-	setPos("choices", -BIG.x /2 + PAD + POINTER_X * 2, CHOICES_TOP)
-
 	msg.post(".","acquire_input_focus")
 	msg.post(player,"dialogue_started")
 	msg.post(self.npcUrl,"dialogue_started")
@@ -134,7 +107,7 @@ end
 local function close (self)
 	npc_states.applyEnding(self.id,self.entry.ending)
 	self.talking = false
-	hideBubble()
+	view.close()
 	msg.post(".", "release_input_focus")
 	msg.post(self.player, "dialogue_finished")
 	msg.post(self.npcUrl, "dialogue_finished")
@@ -148,7 +121,7 @@ function init(self)
 	self.id = nil
 	self.talking = false
 	self.typing = false
-	hideBubble()
+	view.close()
 end
 
 function on_message(self, message_id, message, sender)
@@ -197,7 +170,7 @@ function update(self, dt)
 			for i = 1, self.totalChoices do
 				lines[i] = (i <= k) and self.choiceNames[i] or " "
 			end
-			label.set_text("choices#label", table.concat(lines, "\n"))
+			view.setChoices(table.concat(lines, "\n"))
 			if lines[k] ~= " " then npc_sfx.remotePlay(player_style.style.blips)end
 		end
 		return
@@ -212,7 +185,7 @@ function update(self, dt)
 			self.paused[n] = true
 			self.stall = tonumber(len) /10
 		end
-		label.set_text("text#label", (shown:gsub("~%d?", "")))
+		view.setText(typer.strip(shown))
 	end
 end
 
@@ -242,7 +215,7 @@ function on_input(self, action_id, action)
 		local count = #self.entry.choices
 		if action_id == hash("down") then self.selected = self.selected % count + 1 end
 		if action_id == hash("up") then self.selected = (self.selected-2) % count + 1 end
-		updatePointer(self)
+		view.updatePointer(self.selected)
 	end
 	return true
 end

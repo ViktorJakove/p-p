@@ -4,6 +4,7 @@ local cfg = require("scripts.npc.dialogue.dia_config")
 function M.new(self)
 end
 function M.strip(s)
+	return s:gsub("~%d?", "")
 end
 function M.startText(s)
 end

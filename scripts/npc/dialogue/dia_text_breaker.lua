@@ -3,14 +3,18 @@ local dia = require("scripts.npc.dialogue.dialogue")
 
 local M = {}
 
-function M.strip(s)
+local function strip(s)
 	return (s:gsub("~%d?", ""))
 end
 
-function measure(font, s)
+local function measure(font, s)
 	s = M.strip(s)
 	if s == "" then return 0 end
 	return resource.get_text_metrics(font, s).width
+end
+
+local function even(v)
+	return math.ceil(v / 2) * 2
 end
 
 function M.wrap(font, s, maxWidth)
@@ -23,44 +27,72 @@ function M.wrap(font, s, maxWidth)
 				lines[#lines+1] = line
 				line = word
 			else line = candidate end
-			lines[#lines+1] = line
-			paragraphs[#paragraphs + 1] = table.concat(line, "\n")
 		end
+		lines[#lines+1] = line
+		paragraphs[#paragraphs + 1] = table.concat(lines, "\n")
 	end	
+	return table.concat(paragraphs, "\n")
 end
 
 function M.compute(font, entry)
 	local text = M.wrap(font, entry,cfg.MAX_W - cfg.PAD * 2)
 
-	local textW, lines = 0, 0
-
+	local lines, maxBefore = 0, {0}
+	
 	for line in (text .. "\n"):gmatch("(.-)\n") do 
 		lines = lines +1
-		textW = math.max(textW, measure(font,line))
+		maxBefore[lines + 1] = math.max(maxBefore[lines], measure(font,line))
 	end
 
-	local choicesW, n = 0, 0
+	local choiceMax, n, m = {}, 0, 0
 
 	if dia.hasChoices(entry) then
-		for _, c in ipairs(entry.choices) do
-			n =n +1
-			choicesW = math.max(choicesW, measure(font, c[1]) + cfg.POINTER_X * 2)
+		for i, c in ipairs(entry.choices) do
+			n = i
+			m = math.max(m,measure(font, c[1]) + cfg.POINTER_X *2)
+			choiceMax[i] = m
 		end
 	end
 
-	local w = math.min (cfg.MAX_W, math.max(cfg.SMALL.x, math.max(textW, choicesW + cfg.PAD * 2)))
-	
-	local textH = lines * cfg.LINE_H
-	local choicesH = n * cfg.LINE_H
-	local gap = n> 0 and cfg.PAD or 0
-	local h = math.max(cfg.SMALL.y, cfg.PAD *2 + textH + gap + choicesH)
-	
-	return{
+	return {
+		font = font,
 		text = text,
-		size = vmath.vector3(w,h,0),
-		textTop = cfg.BASE_Y + h - cfg.PAD,
-		choicesTop = cfg.BASE_Y + cfg.PAD + choicesH
+		plain = strip(text),
+		lines = lines,
+		maxBefore = maxBefore,
+		choiceMax = choiceMax,
+		n = n,
 	}
 end
+
+function M.frame(l,shown, choicesShown)
+	local k = 1
+	for _ in shown:gmatch("\n") do k = k+1 end
+	k = math.min(k, l.lines)
+
+	local w,h
+	if shown == "" and choicesShown == 0 then 
+		w,h = cfg.SMALL.x, cfg.SMALL.y
+	else
+		local last = shown:match("[^\n]*$")
+		local textW = math.max(l.maxBefore[k], measure(l.font, last))
+		local choicesW = choicesShown > 0 and l.choiceMax[choicesShown] or 0
+		local gap = choicesShown > 0 and cfg.PAD or 0
+		w = math.min(cfg.MAX_W, math.max(cfg.SMALL.x, math.max(textW, choicesW) + cfg.PAD *2))
+		h = math.max(cfg.SMALL.y, k * cfg.LINE_H + gap + choicesShown * cfg.LINE_H + cfg.PAD *2)
+	end
+
+	w,h = even(w),even(h)
+
+	local textTop = cfg.BASE_Y + h - cfg.PAD
+
+	return{
+		size = vmath.vector3(w,h,0),
+		textTop = textTop,
+		choicesTop = textTop - k * cfg.LINE_H - cfg.PAD
+	}
+end
+
+function M.same(a,b) return a ~= nil and b ~= nil and a.size == b.size and a.textTop == b.textTop and a.choicesTop == a.choicesTop end
 
 return M

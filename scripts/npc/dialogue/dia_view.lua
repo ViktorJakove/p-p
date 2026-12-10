@@ -8,6 +8,8 @@ function M.setPos(id,x,y)
 	go.set_position(p, id)
 end
 
+function M.font() return go.get("text#label", "font") end
+
 function M.updatePointer(selected)
 	M.setPos("pointer", -cfg.BIG.x / 2 + cfg.PAD + cfg.POINTER_X, cfg.CHOICES_TOP - cfg.LINE_H * (selected - 0.5))
 end
@@ -44,6 +46,23 @@ function M.open()
 	M.setPos("text", -cfg.BIG.x /2 + cfg.PAD, cfg.BASE_Y + cfg.BIG.y - cfg.PAD)
 	M.setPos("choices", -cfg.BIG.x /2 + cfg.PAD + cfg.POINTER_X * 2, cfg.CHOICES_TOP)
 end
+
+local function anim(id, prop, value, duration)
+	go.cancel_animations(id, prop)
+	go.animate(id,prop, go.PLAYBACK_ONCE_FORWARD, value, go.EASING_OUTBACK, duration)
+end
+
+function M.setFrame(frame, duration)
+	duration = duration or cfg.STEP
+
+	local x = -frame.size.x / 2
+
+	anim("bubble#bg", "size", frame.size, duration)
+	anim("bubble", "size", frame.size, duration)
+	anim("bubble#bg", "size", frame.size, duration)
+end
+
+
 function M.close()
 	msg.post("bubble#bg","disable")
 	M.clear()

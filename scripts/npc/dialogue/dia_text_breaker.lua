@@ -1,5 +1,4 @@
 local cfg = require("scripts.npc.dialogue.dia_config")
-local dia = require("scripts.npc.dialogue.dialogue")
 
 local M = {}
 
@@ -8,7 +7,7 @@ local function strip(s)
 end
 
 local function measure(font, s)
-	s = M.strip(s)
+	s = strip(s)
 	if s == "" then return 0 end
 	return resource.get_text_metrics(font, s).width
 end
@@ -35,7 +34,7 @@ function M.wrap(font, s, maxWidth)
 end
 
 function M.compute(font, entry)
-	local text = M.wrap(font, entry,cfg.MAX_W - cfg.PAD * 2)
+	local text = M.wrap(font, entry.text,cfg.MAX_W - cfg.PAD * 2)
 
 	local lines, maxBefore = 0, {0}
 	
@@ -46,7 +45,7 @@ function M.compute(font, entry)
 
 	local choiceMax, n, m = {}, 0, 0
 
-	if dia.hasChoices(entry) then
+	if entry.choices then
 		for i, c in ipairs(entry.choices) do
 			n = i
 			m = math.max(m,measure(font, c[1]) + cfg.POINTER_X *2)
@@ -93,6 +92,6 @@ function M.frame(l,shown, choicesShown)
 	}
 end
 
-function M.same(a,b) return a ~= nil and b ~= nil and a.size == b.size and a.textTop == b.textTop and a.choicesTop == a.choicesTop end
+function M.same(a,b) return a ~= nil and b ~= nil and a.size == b.size and a.textTop == b.textTop and a.choicesTop == b.choicesTop end
 
 return M

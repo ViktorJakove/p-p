@@ -34,7 +34,7 @@ end
 function M.startChoices(t, names,evilEnd)
 	t.typing = true
 	t.phase = "choices"
-	t.timer = 0
+	t.timer = -cfg.EVIL_DELAY
 	t.stall = 0
 	t.shownChoices = 0
 	t.names = names
@@ -44,6 +44,7 @@ function M.startChoices(t, names,evilEnd)
 end
 function M.stop(t)
 	t.typing = false
+	t.timer = 0
 end
 function M.locked(t)
 	return t.timer < 0

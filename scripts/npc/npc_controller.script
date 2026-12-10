@@ -8,6 +8,15 @@ local cfg = require("scripts.npc.dialogue.dia_config")
 local typer = require("scripts.npc.dialogue.dia_typer")
 local dia = require("scripts.npc.dialogue.dialogue")
 local view = require("scripts.npc.dialogue.dia_view")
+local layout = require("scripts.npc.dialogue.dia_text_breaker")
+
+local function grow(self, shown, choicesShown, duration)
+	local f = layout.frame(self.layout, shown, choicesShown)
+	if layout.same(f,self.frame) then return end
+	self.frame = f
+	view.setFrame(f, duration)
+end	
+
 
 function init(self)
 	self.id = nil
@@ -17,13 +26,18 @@ function init(self)
 	view.close()
 end
 
-local function startNode(self,nodeId, delay)
+local function startNode(self,nodeId)
 	local entry =  dia.showNode(self.dia,nodeId,self.id)
 	local style = data(self.id).style
 	if style == nil then print("chybějící style pro " .. tostring(self.id)) return end
 
+	self.layout = layout.compute(view.font(), entry)
+	self.frame = nil
+	
 	view.clear()
-	typer.startText(self.typer,entry.text,style.cps, delay)
+	grow(self, "", 0, cfg.GROW_TIME)
+
+	typer.startText(self.typer,self.layout.text, style.cps, -cfg.GROW_TIME)
 
 	sfx.playBlips(entry.text,data(self.id).style,cfg.IGNORE,cfg.GROW_TIME)
 
@@ -40,7 +54,7 @@ function open(self,player)
 	msg.post(player,"dialogue_started")
 	msg.post(self.npcUrl,"dialogue_started")
 
-	startNode(self, npc_states.getStart(self.id), -cfg.GROW_TIME)
+	startNode(self, npc_states.getStart(self.id))
 
 	msg.post("/vignette#vignette", "show")
 
@@ -64,7 +78,8 @@ function close(self)
 end
 
 local function finishText(self)
-	view.setText(typer.strip(self.dia.entry.text))
+	view.setText(self.layout.plain)
+	grow(self, self.layout.plain, 0)
 
 	if dia.hasChoices(self.dia) then
 		local names, evilEnd = dia.choicesInfo(self.dia)
@@ -75,7 +90,8 @@ end
 local function finishChoices(self)
 	typer.stop(self.typer)
 	view.setChoices(dia.choicesText(self.dia))
-	view.showPointer(self.dia.selected)
+	grow(self,self.layout.plain, self.layout.n)
+	view.showPointer(self.dia.selected, self.frame)
 end
 
 local function skip(self)
@@ -107,10 +123,13 @@ function update(self, dt)
 	local returnMess, a, b = typer.update(self.typer,dt)
 	if not returnMess then return end
 
-	if returnMess == "text" then view.setText(a)
+	if returnMess == "text" then 
+		view.setText(a)
+		grow(self, a, 0)
 	elseif returnMess == "text_done" then finishText(self)
 	elseif returnMess == "choice" then
 		view.setChoices(a)
+		grow(self, self.layout.plain, self.typer.shownChoices)
 		if b then sfx.remotePlay(player_style.style.blips) end
 	elseif returnMess == "choices_done" then finishChoices(self) end
 end
@@ -130,7 +149,7 @@ function on_input(self, action_id, action)
 	elseif not self.typer.typing and dia.hasChoices(self.dia) then
 		if action_id == hash("down") then dia.move(self.dia, 1) end
 		if action_id == hash("up") then dia.move(self.dia, -1) end
-		view.updatePointer(self.dia.selected)
+		view.updatePointer(self.dia.selected, self.frame)
 	end
 	return true
 end

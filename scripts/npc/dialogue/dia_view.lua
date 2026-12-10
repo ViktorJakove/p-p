@@ -10,12 +10,12 @@ end
 
 function M.font() return go.get("text#label", "font") end
 
-function M.updatePointer(selected)
-	M.setPos("pointer", -cfg.BIG.x / 2 + cfg.PAD + cfg.POINTER_X, cfg.CHOICES_TOP - cfg.LINE_H * (selected - 0.5))
+function M.updatePointer(selected, f)
+	M.setPos("pointer", -f.size.x / 2 + cfg.PAD + cfg.POINTER_X, f.choicesTop - cfg.LINE_H * (selected - 0.5))
 end
-function M.showPointer(selected)
+function M.showPointer(selected, frame)
 	msg.post("pointer#sprite", "enable")
-	M.updatePointer(selected)
+	M.updatePointer(selected, frame)
 end
 function M.hidePointer()
 	msg.post("pointer#sprite","disable")
@@ -40,11 +40,6 @@ function M.open()
 
 	msg.post("bubble#bg", "enable")
 
-	go.animate("bubble#bg", "size", go.PLAYBACK_ONCE_FORWARD, cfg.BIG, go.EASING_OUTQUAD, cfg.GROW_TIME)
-	go.animate("bubble", "position.y", go.PLAYBACK_ONCE_FORWARD, cfg.BASE_Y + cfg.BIG.y /2, go.EASING_OUTQUAD, cfg.GROW_TIME)
-
-	M.setPos("text", -cfg.BIG.x /2 + cfg.PAD, cfg.BASE_Y + cfg.BIG.y - cfg.PAD)
-	M.setPos("choices", -cfg.BIG.x /2 + cfg.PAD + cfg.POINTER_X * 2, cfg.CHOICES_TOP)
 end
 
 local function anim(id, prop, value, duration)
@@ -58,8 +53,11 @@ function M.setFrame(frame, duration)
 	local x = -frame.size.x / 2
 
 	anim("bubble#bg", "size", frame.size, duration)
-	anim("bubble", "size", frame.size, duration)
-	anim("bubble#bg", "size", frame.size, duration)
+	anim("bubble", "position.y", cfg.BASE_Y + frame.size.y / 2, duration)
+	anim("text", "position.x", x + cfg.PAD, duration)
+	anim("text", "position.y", frame.textTop, duration)
+	anim("choices", "position.x", x + cfg.PAD + cfg.POINTER_X * 2, duration)
+	anim("choices", "position.y", frame.choicesTop, duration)
 end
 
 

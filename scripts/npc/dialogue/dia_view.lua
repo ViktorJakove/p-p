@@ -1,5 +1,5 @@
-local M = {}
 local cfg = require("scripts.npc.dialogue.dia_config")
+local M = {}
 
 function M.setPos(id,x,y)
 	local p = go.get_position(id)
@@ -30,8 +30,7 @@ function M.clear()
 	M.setChoices("")
 	M.hidePointer()
 end
-function M.open(self)
-	go.set_position(self.pos)
+function M.open()
 	go.cancel_animations("bubble#bg", "size")
 	go.cancel_animations("bubble", "position.y")
 	go.set("bubble#bg", "size", cfg.SMALL)
@@ -51,10 +50,3 @@ function M.close()
 end
 
 return M
-
-
-
-
-
-
-

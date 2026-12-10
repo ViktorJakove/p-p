@@ -1,33 +1,61 @@
-local M = {}
 local cfg = require("scripts.npc.dialogue.dia_config")
+local data = require("scripts.npc.npc_data")
+local M = {}
 
 function M.new(self)
+	return{
+		npc = nil,
+		entry = {},
+		selected = 1
+	}
 end
-function M.isEvil(s)
-end
-function M.showNode(s)
-end
-function M.hasChoices(s)
-end
-function M.choicesInfo(s)
-end
-function M.choicesText(s)
-end
-function M.move(s)
-end
-function M.advance(s)
-	--vrati node nebo close
+function M.isEvil(choice)return choice[2] == "evil"end
+
+function M.showNode(self, nodeId, npcId)
+	local entry = data(npcId).nodes[nodeId]
+	if not entry then
+		print("npc: chybí node'" .. tostring(nodeId) .. "' na '" .. tostring(self.id) .. "'")
+		entry = {text = ""}
+	end
+	
+	self.entry = entry
+	self.selected = 1
+
+	return entry
 end
 
-function M.ending(s)
+function M.hasChoices(self) return self.entry.choices ~= nil end
+
+function M.choicesInfo(self)
+	local names = {}
+	for i, c in ipairs(self.entry.choices) do names[i] = c[1] end
+	return names, M.isEvil(self.entry.choices[#names])
 end
+
+function M.choicesText(self)
+	local names = M.choicesInfo(self)
+	return table.concat(names, "\n")
+end
+function M.move(self,dir)
+	local count = #self.entry.choices
+	self.selected = (self.selected - 1 + dir) % count + 1
+end
+function M.advance(self)
+	local entry = self.entry
+	if entry.choices then
+		local target = entry.choices[self.selected][2]
+		if target == "RESET" then
+			self.entry = {}
+			return "close"
+		end
+		return "node", target
+	elseif entry.next then
+		return "node", entry.next
+	end
+	return "close"
+end
+
+function M.ending(self) return self.entry.ending end
 
 
 return M
-
-
-
-
-
-
-

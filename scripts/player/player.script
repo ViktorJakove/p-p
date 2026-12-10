@@ -45,6 +45,8 @@ go.property("crouchSpeed", 0)
 go.property("highjumpForce", 0)
 go.property("highjumpUnlockTime", 0)
 
+go.property("swimEndJumpForce", 0)
+
 local FLOOR_MIN_NY = math.cos(math.rad(30))
 
 function init(self)

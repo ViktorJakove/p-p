@@ -2,7 +2,6 @@
 -- zvětšení bubble podle velikosti textu (text pojede od prostředku??)
 --bubble by se mel objevit tam, kde ma svuj thumb bubble (+ offset od postavy)
 --id animace a animace ke kazdymu nodu a thumbnailu
----choices se taky napisou
 --design
 
 --kamera

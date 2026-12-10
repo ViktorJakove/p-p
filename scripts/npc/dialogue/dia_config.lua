@@ -1,6 +1,7 @@
 local M = {}
 
 M.SMALL = vmath.vector3(120, 40, 0)
+M.MAX_W = 320
 M.BIG = vmath.vector3(320, 140, 0)
 M.BASE_Y = 60
 M.PAD = 14

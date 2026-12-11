@@ -69,6 +69,8 @@ function M.frame(l,shown, choicesShown)
 	for _ in shown:gmatch("\n") do k = k+1 end
 	k = math.min(k, l.lines)
 
+	local textW = l.maxBefore[l.lines + 1]
+
 	local w,h
 	if shown == "" and choicesShown == 0 then 
 		w,h = cfg.SMALL.x, cfg.SMALL.y
@@ -88,6 +90,7 @@ function M.frame(l,shown, choicesShown)
 	return{
 		size = vmath.vector3(w,h,0),
 		textTop = textTop,
+		textLeft = math.floor(-textW/2),
 		choicesTop = textTop - k * cfg.LINE_H - cfg.PAD
 	}
 end

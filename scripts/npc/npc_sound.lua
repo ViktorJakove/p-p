@@ -20,7 +20,7 @@ function M.playBlips(text,style,omit, initDelay)
 		local startIndex, endIndex, digit = text:find("~(%d)", pos)
 		local chunk = startIndex and text:sub(pos, startIndex - 1) or text:sub(pos)
 
-		local length = utf_helper.utf8Len(chunk, omit)
+		local length = utf_helper.utf8Len(chunk, nil)
 
 		local delay = pos == 1 and DELAY + initDelay or initDelay
 		

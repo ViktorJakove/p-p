@@ -1,4 +1,3 @@
-local cfg = require("scripts.npc.dialogue.dia_config")
 local data = require("scripts.npc.npc_data")
 local M = {}
 

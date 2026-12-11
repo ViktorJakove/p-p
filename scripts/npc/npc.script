@@ -1,8 +1,20 @@
 local npc_ids = require "scripts.npc.npc_ids"
 local npc_states = require "scripts.npc.npc_states"
+local layout = require "scripts.npc.dialogue.dia_text_breaker"
+local cfg = require "scripts.npc.dialogue.dia_config"
+local view = require "scripts.npc.dialogue.dia_view"
 
 go.property("npc_id", hash("test"))
 go.property("alwaysShow", false)
+
+local function fitThumb(self)
+	local l = layout.compute(go.get("bubble#thumb", "font"), {text = npc_states.getThumb(self.id) or ""})
+	local f = layout.frame(l, l.plain, 0)
+
+	label.set_text("bubble#thumb", l.plain)
+	go.set("bubble#bg", "size", f.size)
+	view.setPos("bubble", nil, cfg.BASE_Y + f.size.y / 2)
+end
 
 local function refresh (self,instant)
 	local visible = (self.alwaysShow or self.near) and not self.talking
@@ -11,7 +23,8 @@ local function refresh (self,instant)
 	msg.post("bubble#thumb", mess)
 	
 	if visible then 
-		label.set_text("bubble#thumb", (npc_states.getThumb(self.id)))
+		--label.set_text("bubble#thumb", (npc_states.getThumb(self.id)))
+		fitThumb(self)
 		if not self.shown and not instant then
 			go.set_scale(0.01, "bubble")
 			go.animate("bubble", "scale", go.PLAYBACK_ONCE_FORWARD, vmath.vector3(1,1,1), go.EASING_OUTBACK, 0.15)

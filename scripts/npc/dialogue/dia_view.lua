@@ -54,9 +54,9 @@ function M.setFrame(frame, duration)
 
 	anim("bubble#bg", "size", frame.size, duration)
 	anim("bubble", "position.y", cfg.BASE_Y + frame.size.y / 2, duration)
-	anim("text", "position.x", x + cfg.PAD, duration)
+	anim("text", "position.x", 0, duration)
 	anim("text", "position.y", frame.textTop, duration)
-	anim("choices", "position.x", x + cfg.PAD + cfg.POINTER_X * 2, duration)
+	anim("choices", "position.x", 0, duration)
 	anim("choices", "position.y", frame.choicesTop, duration)
 end
 

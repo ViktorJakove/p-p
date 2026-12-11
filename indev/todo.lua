@@ -1,5 +1,5 @@
 --textsys!!!!!!!!!!!
--- zvětšení bubble podle velikosti textu (text pojede od prostředku??)
+-- správná pozice textu
 --bubble by se mel objevit tam, kde ma svuj thumb bubble (+ offset od postavy)
 --id animace a animace ke kazdymu nodu a thumbnailu
 --design

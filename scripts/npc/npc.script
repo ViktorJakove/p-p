@@ -4,6 +4,8 @@ local layout = require "scripts.npc.dialogue.dia_text_breaker"
 local cfg = require "scripts.npc.dialogue.dia_config"
 local view = require "scripts.npc.dialogue.dia_view"
 
+local SHAKE = vmath.vector({0, 1, -1, 0.7, -0.7, 0.35, -0.35, 0})
+
 go.property("npc_id", hash("test"))
 go.property("alwaysShow", false)
 
@@ -23,7 +25,6 @@ local function refresh (self,instant)
 	msg.post("bubble#thumb", mess)
 	
 	if visible then 
-		--label.set_text("bubble#thumb", (npc_states.getThumb(self.id)))
 		fitThumb(self)
 		if not self.shown and not instant then
 			go.set_scale(0.01, "bubble")
@@ -38,6 +39,7 @@ function init (self)
 	self.near = false
 	self.talking = false
 	self.shown = false
+	self.bubbleX = go.get("bubble", "position.x")
 	refresh(self, true)
 end
 	
@@ -59,6 +61,12 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("dialogue_finished") then
 		self.talking = false
 		refresh(self, false) ---neu thumb
+	elseif message_id == hash("shake_thumb") then
+		print("ghjfsjdukfzgs")
+		go.cancel_animations("bubble", "position.x")
+		go.set("bubble", "position.x", self.bubbleX)
+		go.animate("bubble", "position.x", go.PLAYBACK_ONCE_FORWARD, self.bubbleX + 4, SHAKE, 0.3)
+		--sfx.play(piuup)
 	end
 end
 

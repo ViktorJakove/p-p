@@ -21,7 +21,7 @@ return{
 		completed = "afterend"
 	},
 	nodes ={
-		t0 = say("ayooooooooooooo~9oooooooooo", "t1"),
+		t0 = say("a~9o", "t1"),
 		t1 = say("neg neg neg eui ui uibiulzuggzuuzk gzukzugzugkuzgkug kuzvkuvkhugv kjuz guizgzuguzguzguzguzg gg g g g g g g g g g g g g g uzgkuzgiugu ~9 csfztcs kuszg bgggggg", "ask0"),
 		ask0 = ask( "co se dějě babyMAMA?",
 			{"nic", "RESET"}

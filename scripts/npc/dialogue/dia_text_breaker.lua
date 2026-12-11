@@ -43,12 +43,13 @@ function M.compute(font, entry)
 		maxBefore[lines + 1] = math.max(maxBefore[lines], measure(font,line))
 	end
 
-	local choiceMax, n, m = {}, 0, 0
+	local choiceMax, choiceW, n, m = {},{}, 0, 0
 
 	if entry.choices then
 		for i, c in ipairs(entry.choices) do
 			n = i
-			m = math.max(m,measure(font, c[1]) + cfg.POINTER_X *2)
+			choiceW[i] = even(measure(font, c[1]))
+			m = math.max(m,choiceW[i])
 			choiceMax[i] = m
 		end
 	end
@@ -60,6 +61,7 @@ function M.compute(font, entry)
 		lines = lines,
 		maxBefore = maxBefore,
 		choiceMax = choiceMax,
+		choiceW = choiceW,
 		n = n,
 	}
 end
@@ -68,8 +70,6 @@ function M.frame(l,shown, choicesShown)
 	local k = 1
 	for _ in shown:gmatch("\n") do k = k+1 end
 	k = math.min(k, l.lines)
-
-	local textW = l.maxBefore[l.lines + 1]
 
 	local w,h
 	if shown == "" and choicesShown == 0 then 
@@ -90,7 +90,6 @@ function M.frame(l,shown, choicesShown)
 	return{
 		size = vmath.vector3(w,h,0),
 		textTop = textTop,
-		textLeft = math.floor(-textW/2),
 		choicesTop = textTop - k * cfg.LINE_H - cfg.PAD
 	}
 end

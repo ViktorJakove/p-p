@@ -23,7 +23,6 @@ function init(self)
 	self.talking = false
 	self.typer = typer.new()
 	self.dia = dia.new()
-	view.close()
 end
 
 local function startNode(self,nodeId)
@@ -43,7 +42,7 @@ local function startNode(self,nodeId)
 
 end
 
-function open(self,player)
+local function open(self,player)
 	self.talking = true
 	self.player = player
 
@@ -62,7 +61,7 @@ function open(self,player)
 	--sound.play("/sfx#shhIN")
 end
 
-function close(self)
+local function close(self)
 	npc_states.applyEnding(self.id,dia.ending(self.dia))
 
 	self.talking = false
@@ -91,7 +90,7 @@ local function finishChoices(self)
 	typer.stop(self.typer)
 	view.setChoices(dia.choicesText(self.dia))
 	grow(self,self.layout.plain, self.layout.n)
-	view.showPointer(self.dia.selected, self.frame)
+	view.showPointer(self.dia.selected, self.frame, self.layout)
 end
 
 local function skip(self)
@@ -111,7 +110,7 @@ function on_message(self, message_id, message, sender)
 			if npc_states.canInteract(self.id) then
 				open(self, sender)
 			else
-				print("zatrepat bublinou")
+				msg.post(self.npcUrl, "shake_thumb")
 			end
 		end
 	end
@@ -149,7 +148,7 @@ function on_input(self, action_id, action)
 	elseif not self.typer.typing and dia.hasChoices(self.dia) then
 		if action_id == hash("down") then dia.move(self.dia, 1) end
 		if action_id == hash("up") then dia.move(self.dia, -1) end
-		view.updatePointer(self.dia.selected, self.frame)
+		view.updatePointer(self.dia.selected, self.frame, self.layout)
 	end
 	return true
 end

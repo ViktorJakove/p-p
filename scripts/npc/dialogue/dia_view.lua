@@ -10,12 +10,13 @@ end
 
 function M.font() return go.get("text#label", "font") end
 
-function M.updatePointer(selected, f)
-	M.setPos("pointer", -f.size.x / 2 + cfg.PAD + cfg.POINTER_X, f.choicesTop - cfg.LINE_H * (selected - 0.5))
+function M.updatePointer(selected, f, l)
+	go.set("pointer#sprite", "size", vmath.vector3(l.choiceW[selected],cfg.UNDERLINE_H,1))
+	M.setPos("pointer", 0, f.choicesTop - cfg.LINE_H * selected + cfg.UNDERLINE_Y)
 end
-function M.showPointer(selected, frame)
+function M.showPointer(selected, frame, layout)
 	msg.post("pointer#sprite", "enable")
-	M.updatePointer(selected, frame)
+	M.updatePointer(selected, frame, layout)
 end
 function M.hidePointer()
 	msg.post("pointer#sprite","disable")

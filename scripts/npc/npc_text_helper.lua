@@ -1,8 +1,8 @@
 local M = {}
-function M.say (text, next, ending)
-	return{text = text, next = next, ending = ending}
+function M.say (text, next, anim, ending, afterEndAnim)
+	return{text = text, next = next, anim = anim, ending = ending, afterEndAnim = afterEndAnim}
 end
-function M.ask (text,...)
-	return{text = text, choices = {...}}
+function M.ask (text,anim,...)
+	return{text = text, anim, choices = {...}}
 end
 return M

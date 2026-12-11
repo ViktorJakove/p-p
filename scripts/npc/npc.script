@@ -67,7 +67,7 @@ function on_message(self, message_id, message, sender)
 		go.set("bubble", "position.x", self.bubbleX)
 		go.animate("bubble", "position.x", go.PLAYBACK_ONCE_FORWARD, self.bubbleX + 4, SHAKE, 0.3)
 		--sfx.play(piuup)
-	end
+	elseif message_id == hash("play_anim") then sprite.play_flipbook("#sprite", message.anim)end
 end
 
 

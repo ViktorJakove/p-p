@@ -17,6 +17,10 @@ function M.showNode(self, nodeId, npcId)
 		entry = {text = ""}
 	end
 	
+	if entry.anim and self.npc then
+		msg.post(self.npc, "play_anim", { anim = entry.anim })
+	end
+	
 	self.entry = entry
 	self.selected = 1
 

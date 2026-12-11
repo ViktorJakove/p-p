@@ -21,15 +21,15 @@ return{
 		completed = "afterend"
 	},
 	nodes ={
-		t0 = say("a~9o", "t1"),
+		t0 = say("a~9o", "t1", "talking"),
 		t1 = say("neg neg neg eui ui uibiulzuggzuuzk gzukzugzugkuzgkug kuzvkuvkhugv kjuz guizgzuguzguzguzguzg gg g g g g g g g g g g g g g uzgkuzgiugu ~9 csfztcs kuszg bgggggg", "ask0"),
-		ask0 = ask( "co se dějě babyMAMA?",
+		ask0 = ask( "co se dějě babyMAMA?", "idle",
 			{"nic", "RESET"}
 			,{ "Come to war with me", "recruit" }
 			,{ "chcípni kundo",  "evil" }
 		),
-		recruit = say("hel",nil, "END"),
-		evil = say("sám si naser!!!!!! fucker",nil, "LOCK"),
-		afterend = say("mgfitman babymama")
+		recruit = say("hel",nil,"happy", "END","happyidle"),
+		evil = say("sám si naser!!!!!! fucker",nil,"angry", "LOCK", "angryidle"),
+		afterend = say("mgfitman babymama",nil,"happy", "RESET","happyidle")
 	}
 }

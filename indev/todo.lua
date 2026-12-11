@@ -1,6 +1,6 @@
---textsys!!!!!!!!!!!
+--textsys
 --bubble by se mel objevit tam, kde ma svuj thumb bubble (+ offset od postavy)
---id animace a animace ke kazdymu nodu a thumbnailu
+--id animace a animace ke kazdymu nodu a thumbnailu - ted to neprecte anim u dotázky
 --design
 
 --kamera

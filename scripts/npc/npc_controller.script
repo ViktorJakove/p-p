@@ -54,7 +54,7 @@ local function open(self,player)
 	msg.post(self.npcUrl,"dialogue_started")
 	
 	self.dia.npc = self.npcUrl
-	-----
+	
 	startNode(self, npc_states.getStart(self.id))
 
 	msg.post("/vignette#vignette", "show")

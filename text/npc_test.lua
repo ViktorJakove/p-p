@@ -1,5 +1,8 @@
--- LOCK, RESET, END - endings
+-- LOCK, nil, END - endings 
+-- RESET je ending pro choices -da automaticky idle
+-- nil - hodi do unfocused state
 --recruit = add kaching !
+
 local h = require "scripts/npc/npc_text_helper"
 local say, ask = h.say, h.ask
 return{
@@ -23,13 +26,13 @@ return{
 	nodes ={
 		t0 = say("a~9o", "t1", "talking"),
 		t1 = say("neg neg neg eui ui uibiulzuggzuuzk gzukzugzugkuzgkug kuzvkuvkhugv kjuz guizgzuguzguzguzguzg gg g g g g g g g g g g g g g uzgkuzgiugu ~9 csfztcs kuszg bgggggg", "ask0"),
-		ask0 = ask( "co se dějě babyMAMA?", "idle",
+		ask0 = ask( "co se dějě babyMAMA?", nil,
 			{"nic", "RESET"}
 			,{ "Come to war with me", "recruit" }
 			,{ "chcípni kundo",  "evil" }
 		),
 		recruit = say("hel",nil,"happy", "END","happyidle"),
 		evil = say("sám si naser!!!!!! fucker",nil,"angry", "LOCK", "angryidle"),
-		afterend = say("mgfitman babymama",nil,"happy", "RESET","happyidle")
+		afterend = say("mgfitman babymama",nil,"happy", nil,"happyidle")
 	}
 }

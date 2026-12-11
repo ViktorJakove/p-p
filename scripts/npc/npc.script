@@ -6,6 +6,8 @@ local view = require "scripts.npc.dialogue.dia_view"
 
 local SHAKE = vmath.vector({0, 1, -1, 0.7, -0.7, 0.35, -0.35, 0})
 
+local afterEndAnim = nil
+
 go.property("npc_id", hash("test"))
 go.property("alwaysShow", false)
 
@@ -29,6 +31,10 @@ local function refresh (self,instant)
 		if not self.shown and not instant then
 			go.set_scale(0.01, "bubble")
 			go.animate("bubble", "scale", go.PLAYBACK_ONCE_FORWARD, vmath.vector3(1,1,1), go.EASING_OUTBACK, 0.15)
+			if afterEndAnim then 
+				sprite.play_flipbook("#sprite", afterEndAnim)
+				afterEndAnim = nil
+			end
 		end
 	end
 	self.shown = visible
@@ -62,12 +68,12 @@ function on_message(self, message_id, message, sender)
 		self.talking = false
 		refresh(self, false) ---neu thumb
 	elseif message_id == hash("shake_thumb") then
-		print("ghjfsjdukfzgs")
 		go.cancel_animations("bubble", "position.x")
 		go.set("bubble", "position.x", self.bubbleX)
 		go.animate("bubble", "position.x", go.PLAYBACK_ONCE_FORWARD, self.bubbleX + 4, SHAKE, 0.3)
 		--sfx.play(piuup)
-	elseif message_id == hash("play_anim") then sprite.play_flipbook("#sprite", message.anim)end
+	elseif message_id == hash("play_anim") then sprite.play_flipbook("#sprite", message.anim)
+	elseif message_id == hash("save_after_end_anim") then afterEndAnim = message.anim end
 end
 
 

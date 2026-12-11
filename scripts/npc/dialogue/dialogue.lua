@@ -17,8 +17,9 @@ function M.showNode(self, nodeId, npcId)
 		entry = {text = ""}
 	end
 	
-	if entry.anim and self.npc then
-		msg.post(self.npc, "play_anim", { anim = entry.anim })
+	if self.npc then
+		if entry.anim then msg.post(self.npc, "play_anim", { anim = entry.anim }) end
+		if entry.afterEndAnim then msg.post(self.npc, "save_after_end_anim", {anim = entry.afterEndAnim}) end
 	end
 	
 	self.entry = entry
@@ -49,6 +50,7 @@ function M.advance(self)
 		local target = entry.choices[self.selected][2]
 		if target == "RESET" then
 			self.entry = {}
+			msg.post(self.npc, "save_after_end_anim", {anim = "idle"})
 			return "close"
 		end
 		return "node", target

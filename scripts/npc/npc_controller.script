@@ -66,6 +66,8 @@ end
 local function close(self)
 	npc_states.applyEnding(self.id,dia.ending(self.dia))
 
+	--
+
 	self.talking = false
 	view.close()
 

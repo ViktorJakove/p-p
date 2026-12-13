@@ -1,11 +1,15 @@
--- LOCK, RESET, END - endings
+-- LOCK, nil, END - endings 
+-- RESET je ending pro choices -da automaticky idle
+-- nil - hodi do unfocused state
 --recruit = add kaching !
+
 local h = require "scripts/npc/npc_text_helper"
 local say, ask = h.say, h.ask
 return{
 	style = {
 		cps = 35,
-		-- blip = "/sounds#skeleton_blip",
+		blips = {"testblip1"},
+		blipLen = 0.3
 	},
 	
 	blocked_states = { locked = true },
@@ -20,15 +24,15 @@ return{
 		completed = "afterend"
 	},
 	nodes ={
-		t0 = say("nazdaaar~9 baby", "t1"),
-		t1 = say("dlouho jsme se neviděli... mama", "ask0"),
-		ask0 = ask( "co se dějě babyMAMA?",
-			{"nic", "RESET"},
-			{ "Come to war with me", "recruit" },
-			{ "chcípni kundo",  "insult" }
+		t0 = say("a~9o", "t1", "talking"),
+		t1 = say("neg neg neg eui ui uibiulzuggzuuzk gzukzugzugkuzgkug kuzvkuvkhugv kjuz guizgzuguzguzguzguzg gg g g g g g g g g g g g g g uzgkuzgiugu ~9 csfztcs kuszg bgggggg", "ask0"),
+		ask0 = ask( "co se dějě babyMAMA?", nil,
+			{"nic", "RESET"}
+			,{ "Come to war with me", "recruit" }
+			,{ "chcípni kundo",  "evil" }
 		),
-		recruit = say("hell yeah baby mama",nil, "END"),
-		insult = say("sám si naser!!!!!! fucker",nil, "LOCK"),
-		afterend = say("mgfitman babymama")
+		recruit = say("hel",nil,"happy", "END","happyidle"),
+		evil = say("sám si naser!!!!!! fucker",nil,"angry", "LOCK", "angryidle"),
+		afterend = say("mgfitman babymama",nil,"happy", nil,"happyidle")
 	}
 }

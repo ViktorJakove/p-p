@@ -1,9 +1,7 @@
---textsys!!!!!!!!!!!
---bubble by se mel objevit tam, kde je thumb bubble (+ offset od postavy)
--- při zoomu trochu ztmavit horni a spodni kraje obrazovky????
---zvuk vydělit počet chars bez teček a vykřičníků a dat jenom par random zvuku
---id animace a animace ke kazdymu nodu a thumbnailu
----choices se taky napisou
+--textsys
+--bubble by se mel objevit tam, kde ma svuj thumb bubble (+ offset od postavy)
+--id animace a animace ke kazdymu nodu a thumbnailu - ted to neprecte anim u dotázky
+------ plus neháže na idle stavy - afterendanim cache - kdyz se uzavvira input focus tak se zkontroluje jestli je nejaka ulozena jestli ano tak ji to zahraje a da do kese nil
 --design
 
 --kamera
@@ -11,6 +9,10 @@
 ----screen shake (crash)
 
 --camera trochu offset nahoru
+
+--grafika
+----postava nepixelovaná - velká jako teď npc po hlavu (spodek)
+
 --fly
 
 --feel

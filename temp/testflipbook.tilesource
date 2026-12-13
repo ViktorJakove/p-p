@@ -1,0 +1,44 @@
+image: "/temp/download.jpeg"
+tile_width: 16
+tile_height: 16
+collision_groups: "default"
+animations {
+  id: "angry"
+  start_tile: 124
+  end_tile: 129
+  playback: PLAYBACK_LOOP_PINGPONG
+}
+animations {
+  id: "angryidle"
+  start_tile: 124
+  end_tile: 129
+  playback: PLAYBACK_LOOP_PINGPONG
+  fps: 6
+}
+animations {
+  id: "happy"
+  start_tile: 77
+  end_tile: 77
+  fps: 0
+}
+animations {
+  id: "happyidle"
+  start_tile: 48
+  end_tile: 54
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "idle"
+  start_tile: 48
+  end_tile: 54
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "talking"
+  start_tile: 1
+  end_tile: 195
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+extrude_borders: 2

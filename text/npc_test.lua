@@ -6,6 +6,9 @@
 local h = require "scripts/npc/npc_text_helper"
 local say, ask = h.say, h.ask
 return{
+
+	style = "test",
+	
 	blocked_states = { locked = true },
 	
 	thumbnails = {

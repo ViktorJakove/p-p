@@ -1,5 +1,6 @@
 local modules = {
 	test = require("text.npc_test"),
+	zkurf = require("text.npc_zkurf"),
 }
 
 return function(id)

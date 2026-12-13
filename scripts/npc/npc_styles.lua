@@ -1,6 +1,7 @@
 local files = {
-	default = require("styles.default"),
-	test = require("styles.test"),
+	default = require("styles.style_default"),
+	test = require("styles.style_test"),
+	zkurf = require("styles.style_zkurf"),
 }
 
 local M = {}

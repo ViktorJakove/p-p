@@ -23,6 +23,7 @@ end
 function init(self)
 	self.id = nil
 	self.talking = false
+	self.speaker = nil
 	self.typer = typer.new()
 	self.dia = dia.new()
 end
@@ -50,9 +51,9 @@ local function startNode(self,nodeId)
 	view.clear()
 	grow(self, "", 0, cfg.GROW_TIME)
 
-	typer.startText(self.typer,self.layout.text, style.cps, -cfg.GROW_TIME + pause)
+	typer.startText(self.typer,self.layout.text, style.cps, -(cfg.GROW_TIME + pause))
 
-	sfx.playBlips(entry.text,data(self.id).style,cfg.IGNORE,cfg.GROW_TIME + pause)
+	sfx.playBlips(entry.text,style,cfg.IGNORE,cfg.GROW_TIME + pause)
 
 	fx.run(entry.fx)
 
@@ -61,6 +62,8 @@ end
 local function open(self,player)
 	self.talking = true
 	self.player = player
+	self.speaker = self.id
+	fx.register("player", player)
 
 	view.open()
 	go.set_position(self.pos)
@@ -85,7 +88,9 @@ local function close(self)
 	--
 
 	self.talking = false
+	self.speaker = nil
 	view.close()
+	fx.restoreThumbs()
 
 	msg.post(".", "release_input_focus")
 	msg.post(self.player, "dialogue_finished")
@@ -125,6 +130,8 @@ function on_message(self, message_id, message, sender)
 		self.id, self.pos, self.npcUrl = message.id, message.pos, sender
 	elseif message_id == hash("npc_exit") then
 		if not self.talking and self.id == message.id then self.id = nil end
+	elseif message_id == hash("register_npc") then fx.register(message.id, sender)
+	elseif message_id == hash("unregister_npc") then fx.unregister(message.id)
 	elseif message_id == hash("talk") then
 		if not self.talking and self.id then
 			if npc_states.canInteract(self.id) then

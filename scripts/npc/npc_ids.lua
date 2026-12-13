@@ -1,5 +1,5 @@
 local ids = {
-	"test"
+	"test","zkurf"
 }
 
 local names = {}

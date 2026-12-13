@@ -46,6 +46,12 @@ function init (self)
 	self.bubbleX = go.get("bubble", "position.x")
 	self.afterEndAnim = nil
 	refresh(self, true)
+
+	msg.post("/dialogue#npc_controller", "register_npc", {id = self.id})
+end
+
+function final(self)
+	msg.post("/dialogue#npc_controller", "unregister_npc", {id = self.id})
 end
 	
 function on_message(self, message_id, message, sender)

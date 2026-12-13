@@ -3,12 +3,14 @@ local npc_states = require("scripts.npc.npc_states")
 local sfx = require("scripts.npc.npc_sound")
 local cam = require("scripts.camera.camera_state")
 local player_style = require("scripts.npc.player_style")
+local styles = require("scripts.npc.npc_styles")
 
 local cfg = require("scripts.npc.dialogue.dia_config")
 local typer = require("scripts.npc.dialogue.dia_typer")
 local dia = require("scripts.npc.dialogue.dialogue")
 local view = require("scripts.npc.dialogue.dia_view")
 local layout = require("scripts.npc.dialogue.dia_text_breaker")
+local fx = require("scripts.npc.dialogue.dia_fx")
 
 local function grow(self, shown, choicesShown, duration)
 	local f = layout.frame(self.layout, shown, choicesShown)
@@ -27,8 +29,20 @@ end
 
 local function startNode(self,nodeId)
 	local entry =  dia.showNode(self.dia,nodeId,self.id)
-	local style = data(self.id).style
-	if style == nil then print("chybějící style pro " .. tostring(self.id)) return end
+	
+	local who = entry.who or self.id
+	local style = styles.get(data(who).style)
+
+	local pos = fx.pos(who) or self.pos
+	if who ~= self.speaker then
+		self.speaker = who
+		if who ~= self.id then fx.hideThumb(who) end
+		view.open()
+		if entry.focus ~= false then cam.focus = pos end
+	end
+	go.set_position(pos)
+
+	local pause = entry.pause or 0
 
 	self.layout = layout.compute(view.font(), entry)
 	self.frame = nil
@@ -36,9 +50,11 @@ local function startNode(self,nodeId)
 	view.clear()
 	grow(self, "", 0, cfg.GROW_TIME)
 
-	typer.startText(self.typer,self.layout.text, style.cps, -cfg.GROW_TIME)
+	typer.startText(self.typer,self.layout.text, style.cps, -cfg.GROW_TIME + pause)
 
-	sfx.playBlips(entry.text,data(self.id).style,cfg.IGNORE,cfg.GROW_TIME)
+	sfx.playBlips(entry.text,data(self.id).style,cfg.IGNORE,cfg.GROW_TIME + pause)
+
+	fx.run(entry.fx)
 
 end
 

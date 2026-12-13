@@ -273,7 +273,7 @@ embedded_instances {
   children: "text"
   data: "components {\n"
   "  id: \"npc_controller\"\n"
-  "  component: \"/scripts/npc/npc_controller.script\"\n"
+  "  component: \"/scripts/npc/npc_dialogue.script\"\n"
   "}\n"
   ""
   position {

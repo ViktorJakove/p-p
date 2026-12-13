@@ -1,7 +1,9 @@
---textsys
+--cutscene system
+-- mluvi vic npccek
+-----muze je to posouvat.
+-- muze se spustit sama od sebe
+
 --bubble by se mel objevit tam, kde ma svuj thumb bubble (+ offset od postavy)
---id animace a animace ke kazdymu nodu a thumbnailu - ted to neprecte anim u dotázky
------- plus neháže na idle stavy - afterendanim cache - kdyz se uzavvira input focus tak se zkontroluje jestli je nejaka ulozena jestli ano tak ji to zahraje a da do kese nil
 --design
 
 --kamera

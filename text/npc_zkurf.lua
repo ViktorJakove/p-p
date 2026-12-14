@@ -1,10 +1,5 @@
--- LOCK, nil, END - endings 
--- RESET je ending pro choices -da automaticky idle
--- nil - hodi do unfocused state
---recruit = add kaching !
-
 local h = require "scripts/npc/npc_text_helper"
-local say, ask = h.say, h.ask
+local say, ask, with, set = h.say, h.ask, h.with, h.set
 return{
 
 	style = "zkurf",
@@ -21,7 +16,12 @@ return{
 		completed = "afterend"
 	},
 	nodes ={
-		t0 = say("a~9o", "t1", "talking"),
+		t0 = with(say("a~9o", "t1", "talking"),{
+			fx = {
+				set("zkurf",{alwaysShow = false}),
+				set("test",{alwaysShow = true})
+			}
+		}),
 		t1 = say("neg neg neg eui ui uibiulzuggzuuzk gzukzugzugkuzgkug kuzvkuvkhugv kjuz guizgzuguzguzguzguzg gg g g g g g g g g g g g g g uzgkuzgiugu ~9 csfztcs kuszg bgggggg", "ask0"),
 		ask0 = ask( "co se dějě babyMAMA?", nil,
 			{"nic", "RESET"}

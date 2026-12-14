@@ -11,6 +11,9 @@ function M.with(node, extra)
 	return node
 end
 
+function M.set(target, props, at)
+	return {type = "set", target = target, props = props, at = at}
+end
 function M.anim (target,anim,at)
 	return{type = "anim", target = target, anim = anim, at = at}
 end

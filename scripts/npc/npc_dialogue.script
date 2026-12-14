@@ -140,6 +140,10 @@ function on_message(self, message_id, message, sender)
 				msg.post(self.npcUrl, "shake_thumb")
 			end
 		end
+	elseif message_id == hash("auto_talk") then
+		if not self.talking and self.id and npc_states.canInteract(self.id) then
+			open(self, msg.url(nil, message.player, nil))
+		end
 	end
 end
 

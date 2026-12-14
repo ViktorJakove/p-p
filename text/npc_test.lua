@@ -1,8 +1,3 @@
--- LOCK, nil, END - endings 
--- RESET je ending pro choices -da automaticky idle
--- nil - hodi do unfocused state
---recruit = add kaching !
-
 local h = require "scripts/npc/npc_text_helper"
 local say, ask = h.say, h.ask
 return{

@@ -8,6 +8,7 @@ local SHAKE = vmath.vector({0, 1, -1, 0.7, -0.7, 0.35, -0.35, 0})
 
 go.property("npc_id", hash("test"))
 go.property("alwaysShow", false)
+go.property("autoStart", false)
 
 local function fitThumb(self)
 	local l = layout.compute(go.get("bubble#thumb", "font"), {text = npc_states.getThumb(self.id) or ""})
@@ -65,6 +66,11 @@ function on_message(self, message_id, message, sender)
 		})
 		msg.post(message.other_id, message.enter and "npc_near" or "npc_far", {id = self.id})
 		refresh(self,false)
+
+		if message.enter and self.autoStart and npc_states.getState(self.id) == "default" then
+			msg.post("/dialogue#npc_controller", "auto_talk", {player = message.other_id})
+			self.autoStart = false
+		end
 		
 	elseif message_id == hash("dialogue_started") then
 		self.talking = true
@@ -78,7 +84,12 @@ function on_message(self, message_id, message, sender)
 		go.animate("bubble", "position.x", go.PLAYBACK_ONCE_FORWARD, self.bubbleX + 4, SHAKE, 0.3)
 		--sfx.play(piuup)
 	elseif message_id == hash("play_anim") then sprite.play_flipbook("#sprite", message.anim)
-	elseif message_id == hash("save_after_end_anim") then self.afterEndAnim = message.anim end
+	elseif message_id == hash("save_after_end_anim") then self.afterEndAnim = message.anim
+	elseif message_id == hash("set_props") then
+		if message.alwaysShow ~= nil then self.alwaysShow = message.alwaysShow end
+		if message.autoStart ~= nil then self.autoStart = message.autoStart end
+		refresh(self, false)
+	end
 end
 
 

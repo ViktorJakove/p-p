@@ -25,6 +25,22 @@ collection_instances {
     x: 946.0
     y: 724.0
   }
+  instance_properties {
+    id: "zkurf"
+    properties {
+      id: "npc"
+      properties {
+        id: "alwaysShow"
+        value: "true"
+        type: PROPERTY_TYPE_BOOLEAN
+      }
+      properties {
+        id: "autoStart"
+        value: "true"
+        type: PROPERTY_TYPE_BOOLEAN
+      }
+    }
+  }
 }
 scale_along_z: 0
 embedded_instances {

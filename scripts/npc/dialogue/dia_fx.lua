@@ -52,6 +52,15 @@ local actions = {
 	sound = function(a) sound.play(a.url, {gain = a.gain or 1}) end,
 	post = function(a) msg.post(a.url, a.message, a.data) end,
 	call = function(a) a.fn() end,
+	set = function(a)
+		local t = resolve(a.target)
+		if not t then return end
+		if t.raw then
+			for k, v in pairs(a.props) do go.set(t.script, k, v) end
+		else
+			msg.post(t.script, "set_props", a.props)
+		end
+	end,
 }
 
 function M.run(list)

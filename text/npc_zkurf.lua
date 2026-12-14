@@ -19,7 +19,7 @@ return{
 		t0 = with(say("a~9o", "t1", "talking"),{
 			fx = {
 				set("zkurf",{alwaysShow = false}),
-				set("test",{alwaysShow = true})
+				set("test",{alwaysShow = true},1.5 )
 			}
 		}),
 		t1 = say("neg neg neg eui ui uibiulzuggzuuzk gzukzugzugkuzgkug kuzvkuvkhugv kjuz guizgzuguzguzguzguzg gg g g g g g g g g g g g g g uzgkuzgiugu ~9 csfztcs kuszg bgggggg", "ask0"),

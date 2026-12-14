@@ -1,8 +1,4 @@
 --cutscene system
--- mluvi vic npccek
------muze je to posouvat.
--- muze se spustit sama od sebe
-
 --bubble by se mel objevit tam, kde ma svuj thumb bubble (+ offset od postavy)
 --design
 

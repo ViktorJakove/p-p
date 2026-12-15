@@ -1,0 +1,9 @@
+function on_message(self, message_id, message, sender)
+	if message_id == hash("freeze_frame") then
+		msg.post("#level_proxy", "set_time_step", { factor = 0, mode = 1 })
+
+		timer.delay(message.delay, false, function()
+			msg.post("#level_proxy", "set_time_step", { factor = 1, mode = 1 })
+		end)
+	end
+end

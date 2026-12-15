@@ -1,0 +1,13 @@
+function init(self)
+	msg.post("#level_proxy", "load")
+	msg.post(".", "acquire_input_focus")
+	--preheat zvuků
+	msg.post("/sfx", "play_sound", {gain = 0})
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("proxy_loaded") then
+		msg.post(sender, "init")
+		msg.post(sender, "enable")
+	end
+end

@@ -33,7 +33,9 @@ function M.try_twirl(vars, action_id, action,fsm)
 end
 
 function M.try_pound(vars, action_id, action,fsm)
-	if action_id == ATTACK and action.pressed and not vars.pounded then 
+	if action_id == ATTACK and action.pressed and not vars.pounded then
+		--spustit anticipation frames, fsm az po tom
+		msg.post("main:/controller#world_fx", "freeze_frame", {delay =0.12})
 		fsm:change("m_pound")
 	end
 	

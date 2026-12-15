@@ -14,11 +14,41 @@ INFO:SOUND:   nSamplesPerSec:   48000
 INFO:SOUND:        useThread:   1
 INFO:ENGINE: Initialised sound device 'default'
 INFO:PHYSICS: Created physics context: Box2D v2.2.1
+ERROR:GAMEOBJECT: Instance '/sfx' could not be found when dispatching message 'play_sound' sent from main:/controller#game_init
 DEBUG:SCRIPT: idle
 WARNING:GAMESYS: Function 'label.set_text' is deprecated. Please use 'go.set' instead.
+ERROR:GAMEOBJECT: Component '/camera#level_proxy' could not be found when dispatching message 'load' sent from test:/camera#level_init
 DEBUG:SCRIPT: fall
 DEBUG:SCRIPT: idle
 DEBUG:SCRIPT: run
+DEBUG:SCRIPT: idle
+DEBUG:SCRIPT: run
+DEBUG:SCRIPT: jump
+DEBUG:SCRIPT: pound
+DEBUG:SCRIPT: poundfly
+DEBUG:SCRIPT: twirl
 DEBUG:SCRIPT: fall
 DEBUG:SCRIPT: run
 DEBUG:SCRIPT: idle
+DEBUG:SCRIPT: run
+DEBUG:SCRIPT: idle
+DEBUG:SCRIPT: jump
+DEBUG:SCRIPT: fall
+DEBUG:SCRIPT: pound
+DEBUG:SCRIPT: poundfly
+DEBUG:SCRIPT: crash
+DEBUG:SCRIPT: 0.5
+DEBUG:SCRIPT: idle
+DEBUG:SCRIPT: run
+DEBUG:SCRIPT: fall
+DEBUG:SCRIPT: idle
+DEBUG:SCRIPT: jump
+DEBUG:SCRIPT: pound
+DEBUG:SCRIPT: poundfly
+DEBUG:SCRIPT: twirl
+DEBUG:SCRIPT: fall
+DEBUG:SCRIPT: run
+DEBUG:SCRIPT: jump
+DEBUG:SCRIPT: fall
+DEBUG:SCRIPT: pound
+DEBUG:SCRIPT: bounce

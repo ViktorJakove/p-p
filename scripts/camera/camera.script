@@ -1,6 +1,7 @@
 go.property("target", msg.url("/player"))
 
 local cameraState = require("scripts.camera.camera_state")
+local camFx = require("scripts.camera.camera_state")
 
 go.property("maxLagX",0)
 go.property("maxLagY",0)

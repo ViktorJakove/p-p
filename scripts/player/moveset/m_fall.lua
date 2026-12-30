@@ -21,8 +21,4 @@ function M.handle_message(vars, message_id, message, sender,fsm)
 	air.try_fly(vars, message_id, message, sender, fsm)
 end
 
-function M.exit(vars)
-	--vars.velocity.y = 0
-end
-
 return M

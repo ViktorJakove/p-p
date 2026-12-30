@@ -1,4 +1,3 @@
---local SHAKE_VARS = {{},{},{}}
 local M = {}
 
 local strength, duration, left = 0,0,0

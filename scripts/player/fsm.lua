@@ -20,9 +20,9 @@ function M.new(states, init, vars, transitions)
 
 		local old = self.current
 		
-		self.states[old].exit(self.vars)
+		self.states[old].exit(self.vars,self)
 		self.current = name
-		self.states[name].enter(self.vars,old)
+		self.states[name].enter(self.vars,old,fsm,self)
 	end
 
 	local function first_match(self, rules, tags)

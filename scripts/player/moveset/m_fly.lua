@@ -15,13 +15,20 @@ local function initSpeedBoost(vars)
 	if velocityLen > 0 and velocityLen < min then velocity = vmath.normalize(velocity) * min end
 end
 
-function M.enter (vars, from)
+function M.enter (vars, from,fsm,self)
 	print("fly")
 	--if from == hash("m_fly") or from == hash("m_swimfly") then play_sound(specialnizvuk)
 	velocity = vars.velocity
 	
 	initSpeedBoost(vars)
 	vars.pounded = false
+
+	if self.fly_timer then
+		timer.cancel(self.fly_timer)
+	end
+	self.fly_timer = timer.delay(vars.cfg.flightLenght, false, function()
+		fsm:change("m_poundfly")
+	end)
 end
 
 --if action_id == hash("menu") then fsm:change("m_fly") end
@@ -53,4 +60,13 @@ function M.handle_input(vars, action_id, action, fsm)
 	air.try_pound(vars, action_id, action,fsm)
 end
 
+function M.handle_message(vars, message_id, message, sender,fsm)
+	air.try_fly(vars, message_id, message, sender, fsm, true)
+end
+function M.exit(vars,self)
+	if self.fly_timer then
+		timer.cancel(self.fly_timer)
+		self.fly_timer = nil
+	end
+end
 return M

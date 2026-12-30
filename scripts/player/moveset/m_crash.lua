@@ -11,17 +11,19 @@ function M.enter(vars,from)
 	vars.keepX = true
 	
 	waitTime = vars.cfg.crashTime
-	if from == "m_bounce" or from == "m_pound"or from == "m_swim" then 
+	if from == "m_bounce" or from == "m_pound"or from == "m_swim" or from == "m_fly" then 
 		local neededVelocity = vars.velocity.y
-		if from == "m_swim" then neededVelocity = vars.velocity.x end
-		waitTime = waitTime + math.abs(neededVelocity / 750) falloff = 0.93
+		if from == "m_swim" then neededVelocity = vars.velocity.x
+		elseif from == "m_fly" and math.abs(vars.velocity.y) < math.abs(vars.velocity.x) then neededVelocity = vars.velocity.x end
+		waitTime = waitTime + math.abs(neededVelocity / 750)
+		falloff = 0.93
 	else falloff = 0.8 end
 	vars.velocity.y = 0
 	if from == "m_swim" then vars.velocity.x = 0 end
-	--print(waitTime)
+	print(waitTime)
 	M.timer = 0
 
-	camFx.shake(math.max(1, waitTime) *3, 0.3 * math.max(1, waitTime*1.2))
+	camFx.shake(math.max(1, waitTime) *2, 0.3 * math.max(1, waitTime*1.2))
 end
 
 function M.update(vars,dt, fsm)

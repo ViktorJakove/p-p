@@ -50,7 +50,7 @@ go.property("swimEndJumpForce", 0)
 
 go.property("flightMinSpeed",0)
 go.property("flightAngular",0)
-go.property("flightLength",0)
+go.property("flightLenght",0)
 
 --go.property("anticipationLen", 0)
 

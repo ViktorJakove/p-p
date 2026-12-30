@@ -24,7 +24,7 @@ function M.new(props)
 			--anticipationLen = props.anticipationLen,
 			flightMinSpeed = props.flightMinSpeed,
 			flightAngular = props.flightAngular,
-			flightLength = props.flightLength,
+			flightLenght = props.flightLenght,
 		},
 		saveData = {
 			maxHealth = 0,

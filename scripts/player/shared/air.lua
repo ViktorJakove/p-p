@@ -44,11 +44,11 @@ function M.try_pound(vars, action_id, action,fsm)
 	
 end
 
-function M.try_fly(vars, message_id, message, sender,fsm)
+function M.try_fly(vars, message_id, message, sender,fsm, fromFly)
 	if message_id == hash("trigger_response") then
-		if message.other_group == hash("flybubble") then
-			print("tadyyyy")
+		if message.other_group == hash("flybubble") and message.enter then
 			msg.post(message.other_id, "timeout")
+			if fromFly then fsm:change("m_fall") end
 			fsm:change("m_fly")
 		end
 	end

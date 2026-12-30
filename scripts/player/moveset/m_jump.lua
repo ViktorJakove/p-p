@@ -29,6 +29,10 @@ function M.handle_input(vars, action_id, action, fsm)
 	air.try_fly(vars, action_id, action,fsm)
 end
 
+function M.handle_message(vars, message_id, message, sender,fsm)
+	air.try_fly(vars, message_id, message, sender, fsm)
+end
+
 function M.exit(vars)
 end
 

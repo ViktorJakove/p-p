@@ -1,0 +1,20 @@
+go.property("timeoutLenght", 0)
+function init(self)
+	-- anim
+	--reset()
+end
+function reset()
+	msg.post("#collisionobject", "enable")
+	msg.post("#sprite", "enable")
+end
+function timeout(self)
+	msg.post("#collisionobject", "disable")
+	msg.post("#sprite", "disable")
+	timer.delay(self.timeoutLenght, false, function()
+		msg.post("#collisionobject", "enable")
+		msg.post("#sprite", "enable")
+	end)
+end
+function on_message(self, message_id, message, sender)
+	if message_id == hash("timeout") then timeout(self) end
+end

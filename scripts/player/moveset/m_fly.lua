@@ -1,9 +1,6 @@
 --reset pound
 --do země pod dostatečnym úhlem swim jinak crash
 --do zdi pod moc velkym úhlem = bounce jinak nic a prostě tě to srovná
---camera state -1??
-
-
 local air = require("scripts.player.shared.air")
 local M = {}
 
@@ -24,7 +21,6 @@ function M.enter (vars, from)
 	velocity = vars.velocity
 	
 	initSpeedBoost(vars)
-	--velocity = velocity * 1.2
 	vars.pounded = false
 end
 

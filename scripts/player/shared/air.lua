@@ -44,9 +44,13 @@ function M.try_pound(vars, action_id, action,fsm)
 	
 end
 
-function M.try_fly(vars, action_id, action,fsm)
-	if action_id == DEBUG and action.pressed then
-		fsm:change("m_fly")
+function M.try_fly(vars, message_id, message, sender,fsm)
+	if message_id == hash("trigger_response") then
+		if message.other_group == hash("flybubble") then
+			print("tadyyyy")
+			msg.post(message.other_id, "timeout")
+			fsm:change("m_fly")
+		end
 	end
 end
 

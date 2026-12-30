@@ -58,6 +58,8 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("trigger_response") then
 
+		if message.other_group ~= hash("player") then return end
+
 		self.near = message.enter
 		
 		msg.post("/dialogue#npc_controller", message.enter and "npc_enter" or "npc_exit", {

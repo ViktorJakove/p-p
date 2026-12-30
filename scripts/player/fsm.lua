@@ -9,6 +9,7 @@ function M.new(states, init, vars, transitions)
 		s.enter = s.enter or noop
 		s.update = s.update or noop
 		s.handle_input = s.handle_input or noop
+		s.handle_message = s.handle_message or noop
 		s.exit = s.exit or noop
 	end
 
@@ -43,6 +44,9 @@ function M.new(states, init, vars, transitions)
 
 	function fsm:input(acttion_id, action)
 		self.states[self.current].handle_input(self.vars, acttion_id, action, self)
+	end
+	function fsm:message(messsage_id, message, sender)
+		self.states[self.current].handle_message(self.vars, messsage_id, message, sender,self)
 	end
 	
 	states[init].enter(vars)

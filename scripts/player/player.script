@@ -105,7 +105,6 @@ local function setDefs(self)
 end
 	
 function update(self, dt)
-	print(vmath.length(self.vars.velocity))
 	
 	local v = self.vars
 	if v.twirlCooldown > 0 then
@@ -164,6 +163,9 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("dialogue_started") then
 		setDefs(self)
 	elseif message_id == hash("dialogue_finished") then self.canMove = true end
+
+
+	self.mov:message(message_id, message, sender)
 end
 
 function on_input(self, action_id, action)

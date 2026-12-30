@@ -3,12 +3,14 @@ local npc_states = require("scripts.npc.npc_states")
 local sfx = require("scripts.npc.npc_sound")
 local cam = require("scripts.camera.camera_state")
 local player_style = require("scripts.npc.player_style")
+local styles = require("scripts.npc.npc_styles")
 
 local cfg = require("scripts.npc.dialogue.dia_config")
 local typer = require("scripts.npc.dialogue.dia_typer")
 local dia = require("scripts.npc.dialogue.dialogue")
 local view = require("scripts.npc.dialogue.dia_view")
 local layout = require("scripts.npc.dialogue.dia_text_breaker")
+local fx = require("scripts.npc.dialogue.dia_fx")
 
 local function grow(self, shown, choicesShown, duration)
 	local f = layout.frame(self.layout, shown, choicesShown)
@@ -21,14 +23,27 @@ end
 function init(self)
 	self.id = nil
 	self.talking = false
+	self.speaker = nil
 	self.typer = typer.new()
 	self.dia = dia.new()
 end
 
 local function startNode(self,nodeId)
 	local entry =  dia.showNode(self.dia,nodeId,self.id)
-	local style = data(self.id).style
-	if style == nil then print("chybějící style pro " .. tostring(self.id)) return end
+	
+	local who = entry.who or self.id
+	local style = styles.get(data(who).style)
+
+	local pos = fx.pos(who) or self.pos
+	if who ~= self.speaker then
+		self.speaker = who
+		if who ~= self.id then fx.hideThumb(who) end
+		view.open()
+		if entry.focus ~= false then cam.focus = pos end
+	end
+	go.set_position(pos)
+
+	local pause = entry.pause or 0
 
 	self.layout = layout.compute(view.font(), entry)
 	self.frame = nil
@@ -36,15 +51,19 @@ local function startNode(self,nodeId)
 	view.clear()
 	grow(self, "", 0, cfg.GROW_TIME)
 
-	typer.startText(self.typer,self.layout.text, style.cps, -cfg.GROW_TIME)
+	typer.startText(self.typer,self.layout.text, style.cps, -(cfg.GROW_TIME + pause))
 
-	sfx.playBlips(entry.text,data(self.id).style,cfg.IGNORE,cfg.GROW_TIME)
+	sfx.playBlips(entry.text,style,cfg.IGNORE,cfg.GROW_TIME + pause)
+
+	fx.run(entry.fx)
 
 end
 
 local function open(self,player)
 	self.talking = true
 	self.player = player
+	self.speaker = self.id
+	fx.register("player", player)
 
 	view.open()
 	go.set_position(self.pos)
@@ -69,7 +88,9 @@ local function close(self)
 	--
 
 	self.talking = false
+	self.speaker = nil
 	view.close()
+	fx.restoreThumbs()
 
 	msg.post(".", "release_input_focus")
 	msg.post(self.player, "dialogue_finished")
@@ -109,6 +130,8 @@ function on_message(self, message_id, message, sender)
 		self.id, self.pos, self.npcUrl = message.id, message.pos, sender
 	elseif message_id == hash("npc_exit") then
 		if not self.talking and self.id == message.id then self.id = nil end
+	elseif message_id == hash("register_npc") then fx.register(message.id, sender)
+	elseif message_id == hash("unregister_npc") then fx.unregister(message.id)
 	elseif message_id == hash("talk") then
 		if not self.talking and self.id then
 			if npc_states.canInteract(self.id) then
@@ -116,6 +139,10 @@ function on_message(self, message_id, message, sender)
 			else
 				msg.post(self.npcUrl, "shake_thumb")
 			end
+		end
+	elseif message_id == hash("auto_talk") then
+		if not self.talking and self.id and npc_states.canInteract(self.id) then
+			open(self, msg.url(nil, message.player, nil))
 		end
 	end
 end

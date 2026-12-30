@@ -1,6 +1,7 @@
 go.property("target", msg.url("/player"))
 
 local cameraState = require("scripts.camera.camera_state")
+local camFx = require("scripts.camera.cam_fx")
 
 go.property("maxLagX",0)
 go.property("maxLagY",0)
@@ -66,6 +67,8 @@ local function clampToRoom(self, room, x, y)
 end
 
 function init(self)
+	camFx.reset()
+	
 	local p = go.get_world_position(self.target)
 	self.prev = p
 	self.base = vmath.vector3(p)
@@ -99,36 +102,33 @@ local function startTransition(self, newRoom, pos)
 	msg.post(self.target, "freeze")
 end
 
-function update(self, dt)
-	if dt <= 0 then return end
-
-	local pos = go.get_world_position(self.target)
-
-	-- přechod
-	if self.transitioning then
-		self.t = self.t + dt
-		local k = math.min(self.t / self.transition_time, 1)
-		local e = k * k * (3 - 2 * k)
-		local c = vmath.lerp(e, self.from, self.to)
-		c.z = self.z
-		go.set_position(c)
-		self.prev = pos
-		if k >= 1 then
-			self.base.x, self.base.y = c.x, c.y     -- navázat
-			self.offset = vmath.vector3()
-			self.transitioning = false
-			msg.post(self.target, "unfreeze")
-		end
-		return
+local function transition(self, dt,pos)
+	self.t = self.t + dt
+	local k = math.min(self.t / self.transition_time, 1)
+	local e = k * k * (3 - 2 * k)
+	local c = vmath.lerp(e, self.from, self.to)
+	c.z = self.z
+	go.set_position(camFx.apply(dt, c))
+	self.prev = pos
+	if k >= 1 then
+		self.base.x, self.base.y = c.x, c.y     -- navázat
+		self.offset = vmath.vector3()
+		self.transitioning = false
+		msg.post(self.target, "unfreeze")
 	end
+end
 
-	local idx = room_at(self.rooms, pos)
-	if idx and idx ~= self.current then
-		startTransition(self, idx, pos)
-		return
-	end
+local function getZoom(self,dt)
+	local foc = cameraState.focus
+	if foc then self.focusPos = foc end
+	local goal = foc and 1 or 0
+	self.focusT = self.focusT + (goal - self.focusT) * damp(self.focus_speed, dt)
 
-	--basic follow
+	if math.abs(goal - self.focusT) < 0.001 then self.focusT = goal end
+
+	return 1 + (self.dialogue_zoom - 1) * self.focusT
+end
+local function follow(self,dt, pos)
 	local vel = (pos-self.prev)/dt
 	self.prev = pos
 
@@ -148,19 +148,30 @@ function update(self, dt)
 	local growing = vmath.length(desired) > vmath.length(self.offset)
 	local k = growing and self.lagSpeed or self.catchupSpeed
 	self.offset = self.offset + (desired - self.offset) *damp(k, dt)
+end
 
+function update(self, dt)
+	if dt <= 0 then return end
 
+	local pos = go.get_world_position(self.target)
+
+	-- přechod
+	if self.transitioning then
+		transition(self, dt,pos)
+		return
+	end
+
+	local idx = room_at(self.rooms, pos)
+	if idx and idx ~= self.current then
+		startTransition(self, idx, pos)
+		return
+	end
+
+	--basic follow
+	follow(self,dt, pos)
+	
 	--focus
-	local foc = cameraState.focus
-	if foc then self.focusPos = foc end
-	local goal = foc and 1 or 0
-	self.focusT = self.focusT + (goal - self.focusT) * damp(self.focus_speed, dt)
-
-	if math.abs(goal - self.focusT) < 0.001 then self.focusT = goal end
-
-	local zoom = 1 + (self.dialogue_zoom - 1) * self.focusT
-
-	go.set("#camera", "orthographic_zoom", self.baseZoom *zoom)
+	go.set("#camera", "orthographic_zoom", self.baseZoom *getZoom(self, dt))
 
 	local cam = self.base + self.offset
 	if self.focusPos and self.focusT > 0 then
@@ -171,9 +182,8 @@ function update(self, dt)
 	if self.current then
 		cam.x, cam.y = clampToRoom(self, self.rooms[self.current], cam.x, cam.y)
 	end
-
 	cam.z = self.z
-	go.set_position(cam)
+	go.set_position(camFx.apply(dt,cam))
 end
 
 

@@ -1,16 +1,8 @@
--- LOCK, nil, END - endings 
--- RESET je ending pro choices -da automaticky idle
--- nil - hodi do unfocused state
---recruit = add kaching !
-
 local h = require "scripts/npc/npc_text_helper"
 local say, ask = h.say, h.ask
 return{
-	style = {
-		cps = 35,
-		blips = {"testblip1"},
-		blipLen = 0.3
-	},
+
+	style = "test",
 	
 	blocked_states = { locked = true },
 	

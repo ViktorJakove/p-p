@@ -1,0 +1,21 @@
+-- LOCK, nil, END - endings 
+-- RESET je ending pro choices -da automaticky idle
+-- nil - hodi do unfocused state
+--recruit = add kaching !
+
+
+priklados
+nodes = {
+	t0 = with(say("Hej, ty mrdko? delas si kozicky?", "t1", "talking"), {}),
+
+	t1 = with(say("Cozeeeee ja nemam kozicky?", "t2"), {
+		who = "b",
+		pause = 0.4,
+		fx = { 
+			H.sound("/sfx#KOKOOOT", 0.8 sekund později, 0.4 hlasitosz),
+			H.anim("b", "surprised") 
+		},
+	}),
+
+	t2 = say("Nic, zdalo se mi to asi. Mam proste rad kozicks", nil, "idle"),
+}

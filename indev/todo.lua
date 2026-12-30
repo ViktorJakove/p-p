@@ -1,19 +1,4 @@
---textsys
---bubble by se mel objevit tam, kde ma svuj thumb bubble (+ offset od postavy)
---id animace a animace ke kazdymu nodu a thumbnailu - ted to neprecte anim u dotázky
------- plus neháže na idle stavy - afterendanim cache - kdyz se uzavvira input focus tak se zkontroluje jestli je nejaka ulozena jestli ano tak ji to zahraje a da do kese nil
---design
-
---kamera
-----stoptime (bounce, pound)
-----screen shake (crash)
-
---camera trochu offset nahoru
-
---grafika
-----postava nepixelovaná - velká jako teď npc po hlavu (spodek)
-
---fly
+-- FLY modul to pujde
 
 --feel
 ----coyote time
@@ -21,5 +6,15 @@
 
 --combat/hp
 
+--grafika
+----postava nepixelovaná - velká jako teď npc po hlavu (spodek)
+
 --gui
 ---vlevo nahore ukazatel dashu (od 2), vpravo twirl reload
+
+
+--camera trochu offset nahoru ????
+
+--cutscene system
+--bubble by se mel objevit tam, kde ma svuj thumb bubble (+ offset od postavy)
+--design

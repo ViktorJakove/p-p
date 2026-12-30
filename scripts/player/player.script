@@ -47,10 +47,12 @@ go.property("highjumpUnlockTime", 0)
 
 go.property("swimEndJumpForce", 0)
 
+go.property("anticipationLen", 0)
+
 local FLOOR_MIN_NY = math.cos(math.rad(30))
 
 function init(self)
-	msg.post("#", "acquire_input_focus")
+	msg.post("#	", "acquire_input_focus")
 
 	self.vars = state.new(self)
 

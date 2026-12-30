@@ -20,7 +20,8 @@ function M.new(props)
 			crouchSpeed = props.crouchSpeed,
 			highjumpForce = props.highjumpForce,
 			highjumpUnlockTime = props.highjumpUnlockTime,
-			swimEndJumpForce = props.swimEndJumpForce
+			swimEndJumpForce = props.swimEndJumpForce,
+			anticipationLen = props.anticipationLen
 		},
 		saveData = {
 			maxHealth = 0,

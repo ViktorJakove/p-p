@@ -18,6 +18,8 @@ function M.enter(vars, from)
 	print("bounce")
 	vars.keepX = true
 	vars.cfg.gravity = vars.cfg.gravity * 2
+	--msg.post("main:/controller#world_fx", "freeze_frame", {delay =0.12})
+	
 	reflect(vars, vars.cfg.poundBounceMultiplier)
 end
 

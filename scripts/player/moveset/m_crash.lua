@@ -1,5 +1,5 @@
 local ground = require("scripts.player.shared.ground")
-local air = require("scripts.player.shared.air")
+local camFx = require("scripts.camera.cam_fx")
 local M = {}
 
 local waitTime = 0
@@ -8,6 +8,7 @@ local falloff = 0.9
 function M.enter(vars,from)
 	print("crash")
 	vars.keepX = true
+	
 	waitTime = vars.cfg.crashTime
 	if from == "m_bounce" or from == "m_pound"or from == "m_swim" then 
 		local neededVelocity = vars.velocity.y
@@ -16,8 +17,10 @@ function M.enter(vars,from)
 	else falloff = 0.8 end
 	vars.velocity.y = 0
 	if from == "m_swim" then vars.velocity.x = 0 end
-	print(waitTime)
+	--print(waitTime)
 	M.timer = 0
+
+	camFx.shake(math.max(1, waitTime) *3, 0.3 * math.max(1, waitTime*1.2))
 end
 
 function M.update(vars,dt, fsm)

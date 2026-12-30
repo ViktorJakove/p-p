@@ -1,7 +1,3 @@
---KAMERA
-----stoptime (bounce)
-----screen shake (crash)
-
 -- FLY modul to pujde
 
 --feel

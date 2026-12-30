@@ -11,7 +11,10 @@ nodes = {
 	t1 = with(say("Cozeeeee ja nemam kozicky?", "t2"), {
 		who = "b",
 		pause = 0.4,
-		fx = { H.anim("b", "surprised") },
+		fx = { 
+			H.sound("/sfx#KOKOOOT", 0.8 sekund později, 0.4 hlasitosz),
+			H.anim("b", "surprised") 
+		},
 	}),
 
 	t2 = say("Nic, zdalo se mi to asi. Mam proste rad kozicks", nil, "idle"),

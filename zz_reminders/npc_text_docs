@@ -19,3 +19,5 @@ nodes = {
 
 	t2 = say("Nic, zdalo se mi to asi. Mam proste rad kozicks", nil, "idle"),
 }
+
+test

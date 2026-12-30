@@ -21,11 +21,12 @@ end
 function M.handle_input(vars, action_id, action, fsm)
 
 	--if vars.facing ~= vars.moveDir and action.released and action_id ~= hash("attack") then
-	--	vars.cfg.speed = origSpeed
+	--vars.cfg.speed = origSpeed
 	--end
 	
 	air.try_pound(vars, action_id, action,fsm)
 	air.try_jump_cut(vars, action_id, action)
+	air.try_fly(vars, action_id, action,fsm)
 end
 
 function M.exit(vars)

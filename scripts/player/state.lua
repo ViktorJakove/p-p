@@ -21,7 +21,10 @@ function M.new(props)
 			highjumpForce = props.highjumpForce,
 			highjumpUnlockTime = props.highjumpUnlockTime,
 			swimEndJumpForce = props.swimEndJumpForce,
-			anticipationLen = props.anticipationLen
+			--anticipationLen = props.anticipationLen,
+			flightSpeed = props.flightSpeed,
+			flightAngular = props.flightAngular,
+			flightLength = props.flightLength,
 		},
 		saveData = {
 			maxHealth = 0,

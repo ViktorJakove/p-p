@@ -1,7 +1,8 @@
 local air = require "scripts.player.shared.air"
 local M = {}
 
-local b2bMultiplier = 1.15 
+local b2bMultiplier = 1.15
+--haha to jsem ale funny (je to bounce to bounce multiplier)
 
 local function reflect(vars, mult)
 	local n = vars.wallNormal

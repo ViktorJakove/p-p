@@ -42,6 +42,11 @@ return {
 		{to = "m_crash", when = c.hit_wall},
 		{to = "m_swim", when = c.grounded},
 	},
+	m_fly = {
+		{to = "m_bounce", when = c.hit_wall},
+		{to = "m_crash", when = c.grounded},
+		{to = "m_swim", when = c.grounded},
+	},
 	any = {
 		{to = "m_fall", tag = "grounded", when = c.airborne},
 	},

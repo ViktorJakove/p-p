@@ -18,6 +18,7 @@ local m_bounce = require "scripts.player.moveset.m_bounce"
 local m_crash = require "scripts.player.moveset.m_crash"
 local m_swim = require "scripts.player.moveset.m_swim"
 local m_swimfly = require "scripts.player.moveset.m_swimfly"
+local m_fly = require "scripts.player.moveset.m_fly"
 
 local c_idle = require "scripts.player.combat.c_idle"
 local c_attack = require "scripts.player.combat.c_attack"
@@ -47,7 +48,11 @@ go.property("highjumpUnlockTime", 0)
 
 go.property("swimEndJumpForce", 0)
 
-go.property("anticipationLen", 0)
+go.property("flightSpeed",0)
+go.property("flightAngular",0)
+go.property("flightLength",0)
+
+--go.property("anticipationLen", 0)
 
 local FLOOR_MIN_NY = math.cos(math.rad(30))
 
@@ -70,6 +75,7 @@ function init(self)
 		m_crash = m_crash,
 		m_swim = m_swim,
 		m_swimfly = m_swimfly,
+		m_fly = m_fly,
 	}, "m_idle", self.vars, m_transitions)
 
 	self.combat = fsm.new({

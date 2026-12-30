@@ -22,7 +22,7 @@ function M.new(props)
 			highjumpUnlockTime = props.highjumpUnlockTime,
 			swimEndJumpForce = props.swimEndJumpForce,
 			--anticipationLen = props.anticipationLen,
-			flightSpeed = props.flightSpeed,
+			flightMinSpeed = props.flightMinSpeed,
 			flightAngular = props.flightAngular,
 			flightLength = props.flightLength,
 		},

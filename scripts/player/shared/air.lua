@@ -49,10 +49,5 @@ function M.try_fly(vars, action_id, action,fsm)
 		fsm:change("m_fly")
 	end
 end
-function M.try_debug(vars, action_id, action,fsm)
-	if action_id == DEBUG and action.pressed then
-		fsm:change("m_fall")
-	end
-end
 
 return M

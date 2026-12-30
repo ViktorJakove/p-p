@@ -9,9 +9,22 @@ local M = {}
 
 local velocity = vmath.vector3()
 
+local function initSpeedBoost(vars)
+	velocity = velocity * 1.2
+	
+	local velocityLen = vmath.length(vars.velocity)
+	local min = vars.cfg.flightMinSpeed
+
+	if velocityLen > 0 and velocityLen < min then velocity = vmath.normalize(velocity) * min end
+end
+
 function M.enter (vars, from)
 	print("fly")
-	velocity = vars.velocity * 1.2
+	--if from == hash("m_fly") or from == hash("m_swimfly") then play_sound(specialnizvuk)
+	velocity = vars.velocity
+	
+	initSpeedBoost(vars)
+	--velocity = velocity * 1.2
 	vars.pounded = false
 end
 
@@ -40,7 +53,8 @@ function M.update (vars, dt, fsm)
 end
 
 function M.handle_input(vars, action_id, action, fsm)
-	air.try_debug(vars, action_id, action,fsm)
+	air.try_twirl(vars, action_id, action,fsm)
+	air.try_pound(vars, action_id, action,fsm)
 end
 
 return M

@@ -48,7 +48,7 @@ go.property("highjumpUnlockTime", 0)
 
 go.property("swimEndJumpForce", 0)
 
-go.property("flightSpeed",0)
+go.property("flightMinSpeed",0)
 go.property("flightAngular",0)
 go.property("flightLength",0)
 
@@ -105,6 +105,8 @@ local function setDefs(self)
 end
 	
 function update(self, dt)
+	print(vmath.length(self.vars.velocity))
+	
 	local v = self.vars
 	if v.twirlCooldown > 0 then
 		v.twirlCooldown = v.twirlCooldown - dt

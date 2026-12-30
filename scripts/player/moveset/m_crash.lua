@@ -1,4 +1,5 @@
 local ground = require("scripts.player.shared.ground")
+local air = require("scripts.player.shared.air")
 local camFx = require("scripts.camera.cam_fx")
 local M = {}
 
@@ -28,6 +29,9 @@ function M.update(vars,dt, fsm)
 	if M.timer > waitTime and vars.isGrounded then vars.keepX = false fsm:change("m_idle") end
 	vars.velocity.x = vars.velocity.x * falloff
 	ground.noControl(vars, dt)
+end
+function M.handle_input(vars, action_id, action, fsm)
+	air.try_fly(vars, action_id, action,fsm)
 end
 
 function M.exit(vars,from)

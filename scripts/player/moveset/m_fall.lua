@@ -4,7 +4,7 @@ local M = {}
 function M.enter(vars,from)
 	--anim
 	print("fall")
-	if not from == hash("m_fly") then air.init_gravity_pushdown(vars) end
+	if from ~= hash("m_fly") then air.init_gravity_pushdown(vars) end
 end
 
 function M.update(vars,dt, fsm)

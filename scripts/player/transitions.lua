@@ -44,6 +44,7 @@ return {
 	},
 	m_fly = {
 		{to = "m_bounce", when = c.hit_wall},
+		{to = "m_bounce", when = c.bump_head},
 		{to = "m_crash", when = c.grounded},
 		{to = "m_swim", when = c.grounded},
 	},

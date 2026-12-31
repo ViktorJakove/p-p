@@ -45,6 +45,7 @@ go.property("speed2", 0)
 go.property("crouchSpeed", 0)
 go.property("highjumpForce", 0)
 go.property("highjumpUnlockTime", 0)
+go.property("crouchMarginTime", 0)
 
 go.property("swimEndJumpForce", 0)
 
@@ -103,7 +104,18 @@ local function setDefs(self)
 	--self.combat:change("c_idle")
 	speed.onDirChange(v)
 end
-	
+
+local canStartTimer = true
+local function highjumpCoyoteTime(vars)
+	if canStartTimer and vars.crouchTimer >= vars.cfg.highjumpUnlockTime and not vars.crouchHeld then
+		canStartTimer = false
+		timer.delay(vars.cfg.crouchMarginTime, false, function()
+			vars.crouchTimer = 0
+			canStartTimer = true
+		end)
+	end
+end
+
 function update(self, dt)
 	
 	local v = self.vars
@@ -121,6 +133,9 @@ function update(self, dt)
 	self.vars.isGrounded = false
 	self.vars.wallNormal = vmath.vector3()
 	self.correction = vmath.vector3()
+
+	--pohodlny highjump
+	highjumpCoyoteTime(v)
 end
 
 function on_message(self, message_id, message, sender)

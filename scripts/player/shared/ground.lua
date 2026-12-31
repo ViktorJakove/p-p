@@ -10,13 +10,8 @@ end
 
 function M.try_jump(vars, action_id, action, fsm)
 	if action_id == JUMP and action.pressed then
-		fsm:change("m_jump")
-	end
-end
-
-function M.try_highjump(vars, action_id, action, fsm, crouchTimer)
-	if action_id == JUMP and action.pressed then
-		if crouchTimer > vars.cfg.highjumpUnlockTime then
+		
+		if vars.crouchTimer >= vars.cfg.highjumpUnlockTime then
 			fsm:change("m_highjump")
 		else fsm:change("m_jump") end
 	end

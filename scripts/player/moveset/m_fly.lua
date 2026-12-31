@@ -21,7 +21,11 @@ function M.enter (vars, from,fsm,self)
 	velocity = vars.velocity
 	
 	initSpeedBoost(vars)
-	vars.pounded = false
+	
+	vars.pounded = true
+	timer.delay(vars.cfg.crouchMarginTime/1.5, false, function()
+		vars.pounded = false
+	end)
 
 	if self.fly_timer then
 		timer.cancel(self.fly_timer)

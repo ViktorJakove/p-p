@@ -33,13 +33,18 @@ function M.try_twirl(vars, action_id, action,fsm)
 	end
 end
 
+function sign(x)
+	return x > 0 and 1 or (x < 0 and -1 or 0)
+end
+
 function M.try_pound(vars, action_id, action,fsm)
-	if action_id == ATTACK and action.pressed and not vars.pounded then
-		--spustit anticipation frames, fsm az po tom
-		--hovno pica takhle se to ovlada mnohem lip nez kdyby se ti to furt zastavovalo jebat to
-		
-		--msg.post("main:/controller#world_fx", "freeze_frame", {delay =0.12})
-		fsm:change("m_pound")
+	if action_id == ATTACK and action.pressed then
+		if not vars.pounded then fsm:change("m_pound")
+		elseif fsm.current == "m_fly" then 
+			print("coyote dash flybubble speedbooost")
+			if vars.velocity.x ~= 0 then vars.velocity.x = vars.velocity.x + sign(vars.velocity.x) *vars.cfg.poundForce/3.5 end -- /3.5 je pocitově cca stejný
+			if vars.velocity.x ~= 0 then vars.velocity.y = vars.velocity.y + sign(vars.velocity.y) *vars.cfg.poundForce/3.5 end
+		end
 	end
 	
 end

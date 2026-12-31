@@ -9,7 +9,7 @@ function M.enter(vars,from)
 
 	local y = (vars.upHeld and 1 or 0) - (vars.crouchHeld and 1 or 0)
 	local dir = vmath.vector3(vars.moveDir,y,0)
-	if dir.x == 0 and dir.y == 0 then dir.y = -1 end
+	if dir.x == 0 and dir.y == 0 then dir.x = vars.facing end
 	vars.poundDir = vmath.normalize(dir)
 end
 
@@ -21,7 +21,7 @@ function M.update(vars,dt, fsm)
 		fsm:change("m_bounce")
 		return
 	end
-	
+
 	vars.velocity.x = vars.poundDir.x *vars.cfg.poundForce
 	vars.velocity.y = vars.poundDir.y *vars.cfg.poundForce
 

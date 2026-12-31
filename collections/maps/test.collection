@@ -126,7 +126,7 @@ embedded_instances {
   "  }\n"
   "  properties {\n"
   "    id: \"crouchMarginTime\"\n"
-  "    value: \"1.0\"\n"
+  "    value: \"0.15\"\n"
   "    type: PROPERTY_TYPE_NUMBER\n"
   "  }\n"
   "  properties {\n"

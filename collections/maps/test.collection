@@ -6,17 +6,6 @@ collection_instances {
     x: 506.0
     y: 768.0
   }
-  instance_properties {
-    id: "test"
-    properties {
-      id: "npc"
-      properties {
-        id: "alwaysShow"
-        value: "false"
-        type: PROPERTY_TYPE_BOOLEAN
-      }
-    }
-  }
 }
 collection_instances {
   id: "zkurf"
@@ -24,22 +13,6 @@ collection_instances {
   position {
     x: 946.0
     y: 724.0
-  }
-  instance_properties {
-    id: "zkurf"
-    properties {
-      id: "npc"
-      properties {
-        id: "alwaysShow"
-        value: "true"
-        type: PROPERTY_TYPE_BOOLEAN
-      }
-      properties {
-        id: "autoStart"
-        value: "false"
-        type: PROPERTY_TYPE_BOOLEAN
-      }
-    }
   }
 }
 scale_along_z: 0
@@ -72,6 +45,11 @@ embedded_instances {
   "  properties {\n"
   "    id: \"jumpEndPushdown\"\n"
   "    value: \"350.0\"\n"
+  "    type: PROPERTY_TYPE_NUMBER\n"
+  "  }\n"
+  "  properties {\n"
+  "    id: \"coyoteTime\"\n"
+  "    value: \"0.05\"\n"
   "    type: PROPERTY_TYPE_NUMBER\n"
   "  }\n"
   "  properties {\n"
@@ -126,7 +104,7 @@ embedded_instances {
   "  }\n"
   "  properties {\n"
   "    id: \"crouchMarginTime\"\n"
-  "    value: \"0.15\"\n"
+  "    value: \"0.12\"\n"
   "    type: PROPERTY_TYPE_NUMBER\n"
   "  }\n"
   "  properties {\n"

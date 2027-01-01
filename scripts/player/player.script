@@ -29,6 +29,7 @@ go.property("jumpForce", 0)
 go.property("gravity", 0)
 go.property("initFallForce", 0)
 go.property("jumpEndPushdown", 0)
+go.property("coyoteTime", 0)
 
 go.property("twirlTime", 0)
 go.property("twirlDelay", 0)
